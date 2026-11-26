@@ -139,6 +139,48 @@ export function OrderProvider({ children }) {
     fetchOrdersFromBackend();
   }, [fetchOrdersFromBackend]);
 
+  // Track which orders have been viewed by admin in this browser
+  const [viewedOrderIds, setViewedOrderIds] = useState(() => {
+    try {
+      const stored = localStorage.getItem("phewaglow_viewed_order_ids");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch (e) {
+      console.error("Error reading viewed order IDs:", e);
+    }
+    return [];
+  });
+
+  const markOrdersAsViewed = useCallback((ids) => {
+    setViewedOrderIds((prev) => {
+      const idList = Array.isArray(ids) ? ids : [ids];
+      const updated = Array.from(new Set([...prev, ...idList]));
+      try {
+        localStorage.setItem("phewaglow_viewed_order_ids", JSON.stringify(updated));
+      } catch (e) {
+        console.error("Error saving viewed order IDs:", e);
+      }
+      return updated;
+    });
+  }, []);
+
+  const markAllOrdersAsViewed = useCallback(() => {
+    const allIds = (orders || []).map((o) => o.orderId);
+    setViewedOrderIds(allIds);
+    try {
+      localStorage.setItem("phewaglow_viewed_order_ids", JSON.stringify(allIds));
+    } catch (e) {
+      console.error("Error saving viewed order IDs:", e);
+    }
+  }, [orders]);
+
+  // Unread orders count: orders with "Pending" status that haven't been viewed yet
+  const unreadOrdersCount = (orders || []).filter(
+    (o) => o.orderStatus === "Pending" && !viewedOrderIds.includes(o.orderId)
+  ).length;
+
   const [coupons, setCoupons] = useState(() => {
     try {
       const stored = localStorage.getItem("geets-coupons");
@@ -347,6 +389,10 @@ export function OrderProvider({ children }) {
       value={{
         orders,
         coupons,
+        viewedOrderIds,
+        unreadOrdersCount,
+        markOrdersAsViewed,
+        markAllOrdersAsViewed,
         createOrder,
         updateOrderStatus,
         verifyPayment,

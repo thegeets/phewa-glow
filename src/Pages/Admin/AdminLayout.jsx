@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, NavLink, Outlet, useNavigate, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -18,15 +18,18 @@ import "./AdminLayout.css";
 
 export default function AdminLayout() {
   const { adminUser, adminLogout } = useAdminAuth();
-  const { orders } = useOrders();
+  const { orders, unreadOrdersCount, markAllOrdersAsViewed } = useOrders();
   const navigate = useNavigate();
   const location = useLocation();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const pendingOrdersCount = (orders || []).filter(
-    (o) => o.orderStatus === "Pending"
-  ).length;
+  // Automatically mark all current orders as viewed when visiting the orders page
+  useEffect(() => {
+    if (location.pathname.includes("/admin/orders") && orders && orders.length > 0) {
+      markAllOrdersAsViewed();
+    }
+  }, [location.pathname, orders, markAllOrdersAsViewed]);
 
   const handleLogout = () => {
     adminLogout();
@@ -97,12 +100,15 @@ export default function AdminLayout() {
               className={({ isActive }) =>
                 `admin-nav-link ${isActive ? "active" : ""}`
               }
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                markAllOrdersAsViewed();
+              }}
             >
               <ShoppingBag size={18} />
               <span>Orders</span>
-              {pendingOrdersCount > 0 && (
-                <span className="admin-nav-badge">{pendingOrdersCount}</span>
+              {unreadOrdersCount > 0 && (
+                <span className="admin-nav-badge">{unreadOrdersCount}</span>
               )}
             </NavLink>
           </li>

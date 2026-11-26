@@ -38,7 +38,17 @@ const ORDER_STATUS_OPTIONS = [
 ];
 
 export default function AdminOrders() {
-  const { orders, updateOrderStatus, verifyPayment, deleteOrder, refetchOrders } = useOrders();
+  const {
+    orders,
+    updateOrderStatus,
+    verifyPayment,
+    deleteOrder,
+    refetchOrders,
+    unreadOrdersCount,
+    viewedOrderIds,
+    markOrdersAsViewed,
+    markAllOrdersAsViewed,
+  } = useOrders();
   const { adminUser } = useAdminAuth();
   const { addToast } = useToast();
 
@@ -65,6 +75,13 @@ export default function AdminOrders() {
 
   const handleVerifyQR = (orderId) => {
     verifyPayment(orderId);
+  };
+
+  const handleViewOrder = (order) => {
+    setSelectedOrder(order);
+    if (markOrdersAsViewed) {
+      markOrdersAsViewed(order.orderId);
+    }
   };
 
   const handlePermanentDelete = async () => {
@@ -166,8 +183,28 @@ export default function AdminOrders() {
           </div>
         </div>
 
-        <div style={{ fontSize: "13px", fontWeight: 700, color: "#64748b" }}>
-          Total: <strong style={{ color: "#0f172a" }}>{filteredOrders.length}</strong> orders
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+          {unreadOrdersCount > 0 && (
+            <button
+              type="button"
+              onClick={markAllOrdersAsViewed}
+              className="admin-action-btn"
+              style={{
+                fontSize: "12px",
+                padding: "6px 12px",
+                background: "#f0fdf4",
+                borderColor: "#bbf7d0",
+                color: "#16a34a",
+              }}
+              title="Mark all orders as viewed"
+            >
+              <CheckCircle2 size={14} />
+              <span>Mark all as viewed ({unreadOrdersCount})</span>
+            </button>
+          )}
+          <div style={{ fontSize: "13px", fontWeight: 700, color: "#64748b" }}>
+            Total: <strong style={{ color: "#0f172a" }}>{filteredOrders.length}</strong> orders
+          </div>
         </div>
       </div>
 
@@ -212,8 +249,24 @@ export default function AdminOrders() {
 
                   return (
                     <tr key={order.orderId}>
-                      <td style={{ fontWeight: 800, color: "#b85b70" }}>
-                        {order.orderId}
+                      <td style={{ fontWeight: 800, color: "#b85b70", whiteSpace: "nowrap" }}>
+                        <span>{order.orderId}</span>
+                        {order.orderStatus === "Pending" && !viewedOrderIds?.includes(order.orderId) && (
+                          <span
+                            style={{
+                              marginLeft: "6px",
+                              fontSize: "10px",
+                              padding: "2px 6px",
+                              borderRadius: "4px",
+                              background: "#fee2e2",
+                              color: "#dc2626",
+                              fontWeight: 800,
+                              letterSpacing: "0.5px",
+                            }}
+                          >
+                            NEW
+                          </span>
+                        )}
                       </td>
 
                       <td style={{ fontSize: "12px", color: "#64748b", whiteSpace: "nowrap" }}>
@@ -303,7 +356,7 @@ export default function AdminOrders() {
                           <button
                             type="button"
                             className="admin-action-btn"
-                            onClick={() => setSelectedOrder(order)}
+                            onClick={() => handleViewOrder(order)}
                             title="View Order Details"
                           >
                             <Eye size={14} />
