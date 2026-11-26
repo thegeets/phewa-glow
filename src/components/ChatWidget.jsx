@@ -8,7 +8,7 @@ export default function ChatWidget() {
     {
       id: 1,
       sender: "bot",
-      text: "Hello beautiful! I am your Geets Beauty Consultant. How can I help you glow today? ✨",
+      text: "Hello beautiful! I am your Phewa Glow Consultant. How can I help you glow today? ✨",
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -79,7 +79,7 @@ export default function ChatWidget() {
 
   const openWhatsApp = (msg = "") => {
     const phone = "9779827104869";
-    const text = encodeURIComponent(msg || "Hi Geeta, I have a question about Geets Beauty Products!");
+    const text = encodeURIComponent(msg || "Hi, I have a question about Phewa Glow Products!");
     window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
   };
 
@@ -104,9 +104,9 @@ export default function ChatWidget() {
         <div className="chat-window-box animate-scaleIn">
           <div className="chat-window-header">
             <div className="bot-profile-info">
-              <div className="bot-avatar">G</div>
+              <div className="bot-avatar">P</div>
               <div>
-                <h3>Geets Beauty Help</h3>
+                <h3>Phewa Glow Help</h3>
                 <span className="online-indicator">Online</span>
               </div>
             </div>

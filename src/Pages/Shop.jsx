@@ -72,13 +72,16 @@ export default function Shop() {
   const querySubcategory =
     searchParams.get("subcategory") || "All";
 
+  const querySearch =
+    searchParams.get("search") || "";
+
   const [category, setCategory] =
     useState(queryCategory);
 
   const [subcategory, setSubcategory] =
     useState(querySubcategory);
 
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(querySearch);
 
   const [sortBy, setSortBy] =
     useState("default");
@@ -98,8 +101,9 @@ export default function Shop() {
   useEffect(() => {
     setCategory(queryCategory);
     setSubcategory(querySubcategory);
+    setSearch(querySearch);
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [queryCategory, querySubcategory]);
+  }, [queryCategory, querySubcategory, querySearch]);
 
   // =========================================
   // CATEGORIES
@@ -150,20 +154,30 @@ export default function Shop() {
   // =========================================
   const filteredProducts = useMemo(() => {
     let result = products.filter((product) => {
-      const productName =
-        product.name?.toLowerCase() || "";
+      const searchWords = search
+        .trim()
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(Boolean);
 
-      const productCategory =
-        product.category?.toLowerCase() || "";
-
-      const productDescription =
-        product.description?.toLowerCase() || "";
-
-      const searchText =
-        search.toLowerCase();
-
-      const concernText =
-        selectedConcern.toLowerCase();
+      const searchableText = [
+        product.name,
+        product.category,
+        product.subcategory,
+        product.badge,
+        product.tag,
+        Array.isArray(product.tags) ? product.tags.join(" ") : product.tags,
+        product.description,
+        Array.isArray(product.ingredients)
+          ? product.ingredients.join(" ")
+          : product.ingredients,
+        Array.isArray(product.keyIngredients)
+          ? product.keyIngredients.join(" ")
+          : product.keyIngredients,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
 
       const matchesCategory =
         category === "All" ||
@@ -175,9 +189,8 @@ export default function Shop() {
         product.subcategory === subcategory;
 
       const matchesSearch =
-        productName.includes(searchText) ||
-        productCategory.includes(searchText) ||
-        productDescription.includes(searchText);
+        searchWords.length === 0 ||
+        searchWords.every((word) => searchableText.includes(word));
 
       const matchesPrice =
         Number(product.price) <= maxPrice;
@@ -236,17 +249,33 @@ export default function Shop() {
   const handleCategoryChange = (newCat) => {
     setCategory(newCat);
 
-    if (newCat === "All") {
-      setSearchParams({});
-    } else {
-      setSearchParams({
-        category: newCat,
-      });
+    const nextParams = {};
+    if (newCat !== "All") {
+      nextParams.category = newCat;
     }
+    if (search.trim()) {
+      nextParams.search = search.trim();
+    }
+    setSearchParams(nextParams);
 
     if (newCat !== "Makeup") {
       setSubcategory("All");
     }
+  };
+
+  // =========================================
+  // CLEAR SEARCH
+  // =========================================
+  const handleClearSearch = () => {
+    setSearch("");
+    const nextParams = {};
+    if (category !== "All") {
+      nextParams.category = category;
+    }
+    if (subcategory !== "All") {
+      nextParams.subcategory = subcategory;
+    }
+    setSearchParams(nextParams);
   };
 
   // =========================================
@@ -593,7 +622,7 @@ export default function Shop() {
                         /^\//,
                         ""
                       )
-                  : "/logo of geets beauty product.png";
+                  : "/phewa-glow-logo.svg";
 
                 return (
                   <Link
@@ -609,7 +638,7 @@ export default function Shop() {
                         onError={(e) => {
                           if (!e.currentTarget.src.includes("logo")) {
                             e.currentTarget.src =
-                              "/logo of geets beauty product.png";
+                              "/phewa-glow-logo.svg";
                           }
                         }}
                       />
@@ -725,9 +754,7 @@ export default function Shop() {
                 {search && (
                   <button
                     type="button"
-                    onClick={() =>
-                      setSearch("")
-                    }
+                    onClick={handleClearSearch}
                     style={{
                       background:
                         "transparent",

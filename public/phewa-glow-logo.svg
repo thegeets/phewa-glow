@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bd6975" />
+      <stop offset="100%" stop-color="#802b3d" />
+    </linearGradient>
+    <linearGradient id="goldGlow" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+  </defs>
+  <!-- Background Circle -->
+  <circle cx="50" cy="50" r="48" fill="url(#pgGradient)" />
+  <!-- Inner Ring -->
+  <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+  <!-- Sparkles / Glow -->
+  <path d="M50 14 Q52 24 60 26 Q52 28 50 38 Q48 28 40 26 Q48 24 50 14 Z" fill="url(#goldGlow)" />
+  <circle cx="72" cy="34" r="2.5" fill="#ffffff" opacity="0.85" />
+  <circle cx="28" cy="34" r="2" fill="#ffffff" opacity="0.75" />
+  <!-- Monogram PG -->
+  <text x="50" y="65" font-family="'Playfair Display', Georgia, serif" font-size="28" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="2">PG</text>
+  <text x="50" y="80" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="8" font-weight="700" fill="rgba(255,255,255,0.9)" text-anchor="middle" letter-spacing="3">PHEWA GLOW</text>
+</svg>

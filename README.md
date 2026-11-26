@@ -1,16 +1,31 @@
-# React + Vite
+# Phewa Glow | Beauty & Skincare, Pokhara
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Nepal's premier beauty destination in Pokhara for authentic skincare, luxury cosmetics, and organic haircare essentials.
 
-Currently, two official plugins are available:
+## Features
+- **Curated Catalog**: Authentic skincare, makeup, and haircare tailored for Asian and Nepali skin types.
+- **Search & Live Filtering**: Instant, debounced multi-word search with category chips and dynamic results count.
+- **Cart & Wishlist**: Seamless shopping with coupon discounts (e.g. `GLOW20`, `PHEWA10`).
+- **Interactive Assistance**: Integrated beauty consultant chat widget & WhatsApp ordering.
+- **Admin Suite**: Comprehensive management center for products, orders, customers, and reviews.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Getting Started
 
-## React Compiler
+### Prerequisites
+- Node.js (v18+)
+- npm
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Installation
+```bash
+npm install
+```
 
-## Expanding the ESLint configuration
+### Development
+```bash
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Production Build
+```bash
+npm run build
+```

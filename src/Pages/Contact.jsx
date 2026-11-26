@@ -31,8 +31,8 @@ export default function Contact() {
             <Mail size={24} />
             <div>
               <h3>Email</h3>
-              <a href="mailto:thegeets86@gmail.com">
-                thegeets86@gmail.com
+              <a href="mailto:contact@phewaglow.com">
+                contact@phewaglow.com
               </a>
             </div>
           </div>

@@ -29,7 +29,7 @@ export default function About() {
             textTransform: "uppercase",
           }}
         >
-          About Geets
+          About Phewa Glow
         </p>
 
         <h1
@@ -59,7 +59,7 @@ export default function About() {
             textAlign: "left",
           }}
         >
-          Geets Beauty Product is a Nepal-based beauty store focused on
+          Phewa Glow is a Nepal-based beauty store focused on
           skincare, makeup and everyday self-care products.
         </p>
       </section>

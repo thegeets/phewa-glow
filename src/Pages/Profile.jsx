@@ -560,7 +560,7 @@ export default function Profile() {
 
             <div className="invoice-header">
               <div>
-                <h2 className="invoice-store-name">GEETS BEAUTY WORLD</h2>
+                <h2 className="invoice-store-name">PHEWA GLOW</h2>
                 <p className="invoice-store-sub">Pokhara, Nepal | Care: +977-9846012345</p>
               </div>
               <div className="invoice-meta-right">
@@ -645,7 +645,7 @@ export default function Profile() {
 
             <div className="invoice-footer-notes">
               <p>Payment Mode: <strong>{selectedOrderForInvoice.paymentMethod}</strong> ({selectedOrderForInvoice.paymentStatus})</p>
-              <p>Thank you for choosing Geets Beauty Products. Stay Glowing!</p>
+              <p>Thank you for choosing Phewa Glow Products. Stay Glowing!</p>
               <button
                 type="button"
                 className="print-action-btn"

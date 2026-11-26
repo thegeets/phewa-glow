@@ -80,7 +80,7 @@ export default function LoginModal({ isOpen, onClose }) {
 
       if (res.success) {
         setSuccess(
-          "Account created successfully! Welcome to Geets Beauty."
+          "Account created successfully! Welcome to Phewa Glow."
         );
 
         setTimeout(() => {
@@ -234,7 +234,7 @@ export default function LoginModal({ isOpen, onClose }) {
                     letterSpacing: "3px",
                   }}
                 >
-                  GEETS BEAUTY
+                  PHEWA GLOW
                 </p>
 
                 <h2
@@ -515,7 +515,7 @@ export default function LoginModal({ isOpen, onClose }) {
               >
                 {isSignUp
                   ? "Already have an account?"
-                  : "New to Geets Beauty?"}
+                  : "New to Phewa Glow?"}
 
                 <button
                   type="button"
@@ -656,7 +656,7 @@ export default function LoginModal({ isOpen, onClose }) {
                     letterSpacing: "3px",
                   }}
                 >
-                  GEETS BEAUTY
+                  PHEWA GLOW
                 </p>
 
                 {/* TITLE */}
@@ -685,7 +685,7 @@ export default function LoginModal({ isOpen, onClose }) {
                 >
                   {isSignUp
                     ? "Already have an account? Sign in and continue your beautiful journey."
-                    : "New to Geets Beauty? Create an account and discover your everyday glow."}
+                    : "New to Phewa Glow? Create an account and discover your everyday glow."}
                 </p>
 
                 {/* PANEL BUTTON */}

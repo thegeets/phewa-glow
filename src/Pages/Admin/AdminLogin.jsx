@@ -45,7 +45,7 @@ export default function AdminLogin() {
             <span>Admin Portal</span>
           </div>
 
-          <h1 className="admin-login-title">Geets Beauty World</h1>
+          <h1 className="admin-login-title">Phewa Glow</h1>
           <p className="admin-login-subtitle">
             Administrative Management & Store Control Center
           </p>

@@ -54,7 +54,7 @@ export default function ProductCard({
 
   const formatImg = (img) => {
     if (!img) {
-      return "/logo of geets beauty product.png";
+      return "/phewa-glow-logo.svg";
     }
 
     let clean = String(img).trim();
@@ -451,7 +451,7 @@ export default function ProductCard({
                     )
                   ) {
                     e.currentTarget.src =
-                      "/logo of geets beauty product.png";
+                      "/phewa-glow-logo.svg";
                   }
                 }}
               />

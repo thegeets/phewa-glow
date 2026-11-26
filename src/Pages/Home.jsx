@@ -214,7 +214,7 @@ export default function Home() {
                   className="showcase-img"
                   onError={(e) => {
                     e.target.src =
-                      "/logo of geets beauty product.png";
+                      "/phewa-glow-logo.svg";
                   }}
                 />
               </div>
@@ -356,7 +356,7 @@ export default function Home() {
       </section>
 
       {/* =====================================================
-          3. WHY CHOOSE GEETS BEAUTY (VALUE PROPOSITIONS)
+          3. WHY CHOOSE PHEWA GLOW (VALUE PROPOSITIONS)
       ===================================================== */}
 
       <section className="why-choose-section">

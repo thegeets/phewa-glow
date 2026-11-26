@@ -184,7 +184,7 @@ export default function Checkout() {
     <main className="page-container checkout-page">
       {/* PAGE HEADER */}
       <div className="page-heading left-heading">
-        <p className="eyebrow">Geets Beauty World</p>
+        <p className="eyebrow">Phewa Glow</p>
         <h1>Checkout</h1>
         <p>Enter your delivery details to complete your order.</p>
       </div>
@@ -483,7 +483,7 @@ export default function Checkout() {
               </div>
             )}
             <small style={{ display: "block", color: "#94a3b8", fontSize: "11px", marginTop: "4px" }}>
-              Try <strong>GLOW20</strong> for 20% OFF or <strong>GEETS10</strong> for 10% OFF.
+              Try <strong>GLOW20</strong> for 20% OFF or <strong>PHEWA10</strong> for 10% OFF.
             </small>
           </div>
 

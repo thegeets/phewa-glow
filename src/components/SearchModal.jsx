@@ -1,43 +1,167 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Search, X, ShoppingBag, ArrowRight, Sparkles } from "lucide-react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
+import { Search, X, ArrowRight } from "lucide-react";
 import { useProducts } from "../context/ProductContext";
 
 export default function SearchModal({ isOpen, onClose }) {
   const { products } = useProducts();
   const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const inputRef = useRef(null);
   const navigate = useNavigate();
 
+  // Reset state on close
+  const handleClose = () => {
+    setQuery("");
+    setDebouncedQuery("");
+    setSelectedCategory("All");
+    onClose();
+  };
+
+  // Autofocus input when modal opens, reset when closes
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         inputRef.current?.focus();
-      }, 100);
+      }, 50);
+      return () => clearTimeout(timer);
     } else {
       setQuery("");
+      setDebouncedQuery("");
+      setSelectedCategory("All");
     }
   }, [isOpen]);
 
-  if (!isOpen) return null;
+  // Close modal on Escape key
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        handleClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
+  // Debounce query by 200ms
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(query);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [query]);
 
   const categories = ["All", "Skincare", "Makeup", "Haircare", "Bodycare"];
 
-  const results = products.filter((p) => {
-    const matchCat = selectedCategory === "All" || p.category === selectedCategory;
-    const matchQuery =
-      !query.trim() ||
-      p.name.toLowerCase().includes(query.toLowerCase()) ||
-      p.category.toLowerCase().includes(query.toLowerCase()) ||
-      (p.description && p.description.toLowerCase().includes(query.toLowerCase()));
-    return matchCat && matchQuery;
-  });
+  // Searchable text extractor
+  const getProductSearchableText = (product) => {
+    const parts = [
+      product.name,
+      product.category,
+      product.subcategory,
+      product.badge,
+      product.tag,
+      Array.isArray(product.tags) ? product.tags.join(" ") : product.tags,
+      product.description,
+      Array.isArray(product.ingredients)
+        ? product.ingredients.join(" ")
+        : product.ingredients,
+      Array.isArray(product.keyIngredients)
+        ? product.keyIngredients.join(" ")
+        : product.keyIngredients,
+    ];
+    return parts.filter(Boolean).join(" ").toLowerCase();
+  };
+
+  // Default popular / best seller products (up to 6)
+  const defaultPopularProducts = useMemo(() => {
+    const categoryFiltered =
+      selectedCategory === "All"
+        ? products
+        : products.filter(
+            (p) =>
+              p.category &&
+              p.category.toLowerCase() === selectedCategory.toLowerCase()
+          );
+
+    const badgePriority = {
+      "Best Seller": 4,
+      Popular: 3,
+      Trending: 2,
+      Premium: 1,
+      New: 1,
+    };
+
+    const sorted = [...categoryFiltered].sort((a, b) => {
+      const priorityA = badgePriority[a.badge] || 0;
+      const priorityB = badgePriority[b.badge] || 0;
+      if (priorityB !== priorityA) {
+        return priorityB - priorityA;
+      }
+      return (Number(b.rating) || 0) - (Number(a.rating) || 0);
+    });
+
+    return sorted.slice(0, 6);
+  }, [products, selectedCategory]);
+
+  const isQueryEmpty = !debouncedQuery.trim();
+
+  // Filter products by category AND query (multi-word, case-insensitive)
+  const filteredResults = useMemo(() => {
+    if (isQueryEmpty) {
+      return defaultPopularProducts;
+    }
+
+    const queryWords = debouncedQuery
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+
+    return products.filter((p) => {
+      const matchesCat =
+        selectedCategory === "All" ||
+        (p.category &&
+          p.category.toLowerCase() === selectedCategory.toLowerCase());
+      if (!matchesCat) return false;
+
+      const searchableText = getProductSearchableText(p);
+      return queryWords.every((word) => searchableText.includes(word));
+    });
+  }, [products, selectedCategory, debouncedQuery, isQueryEmpty, defaultPopularProducts]);
+
+  // Navigate to Shop page with search & category params
+  const handleNavigateToShop = () => {
+    const trimmed = query.trim();
+    const params = new URLSearchParams();
+    if (trimmed) {
+      params.set("search", trimmed);
+    }
+    if (selectedCategory && selectedCategory !== "All") {
+      params.set("category", selectedCategory);
+    }
+    const queryString = params.toString();
+    handleClose();
+    navigate(queryString ? `/shop?${queryString}` : "/shop");
+  };
 
   const handleProductSelect = (id) => {
-    onClose();
+    handleClose();
     navigate(`/product/${id}`);
   };
+
+  if (!isOpen) return null;
+
+  const trimmedDebounced = debouncedQuery.trim();
+  let footerCountText = "";
+  if (isQueryEmpty) {
+    footerCountText = "Popular products";
+  } else {
+    const count = filteredResults.length;
+    footerCountText = `${count} ${count === 1 ? "result" : "results"} for '${trimmedDebounced}'`;
+  }
 
   return (
     <div
@@ -52,7 +176,7 @@ export default function SearchModal({ isOpen, onClose }) {
         zIndex: 99999,
         padding: "60px 20px 20px",
       }}
-      onClick={onClose}
+      onClick={handleClose}
     >
       <div
         style={{
@@ -83,6 +207,12 @@ export default function SearchModal({ isOpen, onClose }) {
             placeholder="Search beauty products, serums, glow primers..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                handleNavigateToShop();
+              }
+            }}
             style={{
               width: "100%",
               border: "none",
@@ -95,15 +225,30 @@ export default function SearchModal({ isOpen, onClose }) {
           {query && (
             <button
               type="button"
-              onClick={() => setQuery("")}
-              style={{ background: "none", border: "none", color: "#94a3b8", cursor: "pointer" }}
+              onClick={() => {
+                setQuery("");
+                setDebouncedQuery("");
+                inputRef.current?.focus();
+              }}
+              aria-label="Clear search"
+              style={{
+                background: "none",
+                border: "none",
+                color: "#94a3b8",
+                cursor: "pointer",
+                padding: "4px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
             >
               <X size={18} />
             </button>
           )}
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
+            aria-label="Close modal"
             style={{
               background: "#f1f5f9",
               border: "none",
@@ -140,7 +285,10 @@ export default function SearchModal({ isOpen, onClose }) {
               style={{
                 padding: "6px 14px",
                 borderRadius: "20px",
-                border: selectedCategory === cat ? "1px solid #bd6975" : "1px solid #cbd5e1",
+                border:
+                  selectedCategory === cat
+                    ? "1px solid #bd6975"
+                    : "1px solid #cbd5e1",
                 background: selectedCategory === cat ? "#bd6975" : "#ffffff",
                 color: selectedCategory === cat ? "#ffffff" : "#475569",
                 fontSize: "12px",
@@ -155,92 +303,149 @@ export default function SearchModal({ isOpen, onClose }) {
         </div>
 
         {/* Results List */}
-        <div style={{ maxHeight: "380px", overflowY: "auto", padding: "12px 16px" }}>
-          {results.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "40px 20px", color: "#64748b" }}>
-              <p style={{ margin: "0 0 6px", fontSize: "15px", fontWeight: "600", color: "#1e293b" }}>
-                No matching products found
+        <div
+          style={{
+            maxHeight: "380px",
+            overflowY: "auto",
+            padding: "12px 16px",
+          }}
+        >
+          {filteredResults.length === 0 ? (
+            <div
+              style={{
+                textAlign: "center",
+                padding: "40px 20px",
+                color: "#64748b",
+              }}
+            >
+              <p
+                style={{
+                  margin: "0 0 6px",
+                  fontSize: "15px",
+                  fontWeight: "600",
+                  color: "#1e293b",
+                }}
+              >
+                {trimmedDebounced
+                  ? `No products found for "${trimmedDebounced}"`
+                  : "No matching products found"}
               </p>
               <p style={{ margin: 0, fontSize: "13px" }}>
-                Try searching for 'Serum', 'Glow', 'Vitamin C', or 'Skincare'.
+                {trimmedDebounced
+                  ? "Try checking your spelling, using different keywords, or selecting another category."
+                  : "Try selecting 'All' or a different category."}
               </p>
             </div>
           ) : (
-            <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              {results.slice(0, 8).map((p) => (
-                <div
-                  key={p.id}
-                  onClick={() => handleProductSelect(p.id)}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "14px",
-                    padding: "10px 14px",
-                    borderRadius: "14px",
-                    cursor: "pointer",
-                    transition: "all 0.15s",
-                    border: "1px solid transparent",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "#fdf2f4";
-                    e.currentTarget.style.borderColor = "#fecdd3";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "transparent";
-                    e.currentTarget.style.borderColor = "transparent";
-                  }}
-                >
-                  <img
-                    src={p.image || "/Hydrating Glow Serum.png"}
-                    alt={p.name}
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "8px",
+              }}
+            >
+              {filteredResults.map((p) => {
+                const imgPath = p.image
+                  ? "/" +
+                    p.image.replace(/^public\//, "").replace(/^\//, "")
+                  : "/Hydrating Glow Serum.png";
+                return (
+                  <div
+                    key={p.id}
+                    onClick={() => handleProductSelect(p.id)}
                     style={{
-                      width: "48px",
-                      height: "48px",
-                      borderRadius: "10px",
-                      objectFit: "cover",
-                      background: "#f8fafc",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "14px",
+                      padding: "10px 14px",
+                      borderRadius: "14px",
+                      cursor: "pointer",
+                      transition: "all 0.15s",
+                      border: "1px solid transparent",
                     }}
-                    onError={(e) => {
-                      e.target.src = "/Hydrating Glow Serum.png";
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.background = "#fdf2f4";
+                      e.currentTarget.style.borderColor = "#fecdd3";
                     }}
-                  />
-                  <div style={{ flex: 1 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                      <span
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background = "transparent";
+                      e.currentTarget.style.borderColor = "transparent";
+                    }}
+                  >
+                    <img
+                      src={imgPath}
+                      alt={p.name}
+                      style={{
+                        width: "48px",
+                        height: "48px",
+                        borderRadius: "10px",
+                        objectFit: "cover",
+                        background: "#f8fafc",
+                      }}
+                      onError={(e) => {
+                        e.target.src = "/Hydrating Glow Serum.png";
+                      }}
+                    />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div
                         style={{
-                          fontSize: "10px",
-                          fontWeight: "700",
-                          color: "#bd6975",
-                          textTransform: "uppercase",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "6px",
                         }}
                       >
-                        {p.category}
-                      </span>
-                      {p.badge && (
                         <span
                           style={{
                             fontSize: "10px",
-                            padding: "1px 6px",
-                            borderRadius: "6px",
-                            background: "#fffbeb",
-                            color: "#b45309",
-                            fontWeight: "600",
+                            fontWeight: "700",
+                            color: "#bd6975",
+                            textTransform: "uppercase",
                           }}
                         >
-                          {p.badge}
+                          {p.category}
                         </span>
-                      )}
+                        {p.badge && (
+                          <span
+                            style={{
+                              fontSize: "10px",
+                              padding: "1px 6px",
+                              borderRadius: "6px",
+                              background: "#fffbeb",
+                              color: "#b45309",
+                              fontWeight: "600",
+                            }}
+                          >
+                            {p.badge}
+                          </span>
+                        )}
+                      </div>
+                      <span
+                        style={{
+                          display: "block",
+                          fontSize: "14px",
+                          fontWeight: "600",
+                          color: "#1e293b",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {p.name}
+                      </span>
                     </div>
-                    <span style={{ display: "block", fontSize: "14px", fontWeight: "600", color: "#1e293b" }}>
-                      {p.name}
-                    </span>
+                    <strong
+                      style={{
+                        fontSize: "14px",
+                        color: "#bd6975",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      Rs. {Number(p.price).toLocaleString()}
+                    </strong>
+                    <ArrowRight size={16} color="#94a3b8" />
                   </div>
-                  <strong style={{ fontSize: "14px", color: "#bd6975" }}>
-                    Rs. {Number(p.price).toLocaleString()}
-                  </strong>
-                  <ArrowRight size={16} color="#94a3b8" />
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -258,13 +463,10 @@ export default function SearchModal({ isOpen, onClose }) {
             color: "#64748b",
           }}
         >
-          <span>Showing {results.length} products</span>
+          <span>{footerCountText}</span>
           <button
             type="button"
-            onClick={() => {
-              onClose();
-              navigate(`/shop?category=${selectedCategory}`);
-            }}
+            onClick={handleNavigateToShop}
             style={{
               background: "none",
               border: "none",

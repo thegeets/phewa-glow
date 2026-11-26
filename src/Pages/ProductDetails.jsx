@@ -32,7 +32,7 @@ export default function ProductDetails() {
     .slice(0, 4);
 
   const formatImg = (img) => {
-    if (!img) return "/logo of geets beauty product.png";
+    if (!img) return "/phewa-glow-logo.svg";
     let clean = String(img).trim();
     if (clean.startsWith("public/")) return "/" + clean.replace(/^public\//, "");
     if (!clean.startsWith("/") && !clean.startsWith("http")) return "/" + clean;
@@ -260,7 +260,7 @@ export default function ProductDetails() {
             }}
             onError={(e) => {
               if (!e.currentTarget.src.includes("logo")) {
-                e.currentTarget.src = "/logo of geets beauty product.png";
+                e.currentTarget.src = "/phewa-glow-logo.svg";
               }
             }}
           />
@@ -444,7 +444,7 @@ export default function ProductDetails() {
 
             {/* WHATSAPP ORDER */}
             <a
-              href={`https://wa.me/9779827104869?text=Hello%20Geets%20Beauty,%20I%20would%20like%20to%20order%20${encodeURIComponent(
+              href={`https://wa.me/9779827104869?text=Hello%20Phewa%20Glow,%20I%20would%20like%20to%20order%20${encodeURIComponent(
                 product.name
               )}%20(Rs.%20${product.price}).`}
               target="_blank"

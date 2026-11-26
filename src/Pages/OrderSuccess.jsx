@@ -34,7 +34,7 @@ export default function OrderSuccess() {
       <div className="success-heading">
 
         <p className="success-small-title">
-          GEETS BEAUTY WORLD
+          PHEWA GLOW
         </p>
 
         <h1>
@@ -80,7 +80,7 @@ export default function OrderSuccess() {
             <div className="loader-hair"></div>
 
             <div className="loader-body">
-              GEETS
+              PHEWA
             </div>
 
             <div className="loader-arm arm-left"></div>
@@ -103,7 +103,7 @@ export default function OrderSuccess() {
             <div className="box-tape"></div>
 
             <span>
-              GB
+              PG
             </span>
 
           </div>
@@ -120,22 +120,22 @@ export default function OrderSuccess() {
             <div className="truck-cargo">
 
               <div className="truck-brand">
-                GEETS
+                PHEWA
               </div>
 
 
               {/* Boxes already loaded */}
 
               <div className="loaded-box loaded-one">
-                GB
+                PG
               </div>
 
               <div className="loaded-box loaded-two">
-                GB
+                PG
               </div>
 
               <div className="loaded-box loaded-three">
-                GB
+                PG
               </div>
 
               <div className="loaded-box loaded-four">

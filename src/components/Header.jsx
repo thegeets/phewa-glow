@@ -219,27 +219,29 @@ export default function Header({ onOpenLogin }) {
           <Link
             to="/"
             className="brand-logo-container"
-            aria-label="Geets Beauty Home"
+            aria-label="Phewa Glow Home"
           >
             <div className="logo-placeholder-box">
               <div className="logo-sparkle-glow" />
 
               <img
-                src="/logo of geets beauty product.png"
-                alt="Geets Beauty Logo"
+                src="/phewa-glow-logo.svg"
+                alt="Phewa Glow Logo"
                 className="site-logo"
                 onError={(e) => {
-                  e.target.style.display = "none";
+                  if (!e.target.src.includes("png")) {
+                    e.target.src = "/phewa-glow-logo.png";
+                  }
                 }}
               />
             </div>
 
             <div className="brand-text">
-              <span className="brand-name">GEETS</span>
+              <span className="brand-name">PHEWA</span>
 
               <span className="brand-subtitle">
                 <span className="brand-dot" />
-                BEAUTY WORLD
+                GLOW
               </span>
             </div>
           </Link>

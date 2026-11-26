@@ -31,7 +31,7 @@ export default function Payment() {
     return (
       <main className="page-container checkout-page">
         <div className="checkout-login">
-          <p className="eyebrow">Geets Beauty World</p>
+          <p className="eyebrow">Phewa Glow</p>
 
           <h1>No Order Found</h1>
 
@@ -55,7 +55,7 @@ export default function Payment() {
     return (
       <main className="page-container checkout-page">
         <div className="checkout-login">
-          <p className="eyebrow">Geets Beauty World</p>
+          <p className="eyebrow">Phewa Glow</p>
 
           <h1>Cart is Empty</h1>
 
@@ -277,7 +277,7 @@ Payment Method: ${paymentName}
 
 Total: Rs. ${finalTotal.toLocaleString()}
 
-Thank you for shopping with Geets Beauty World!`,
+Thank you for shopping with Phewa Glow!`,
     };
 
 
@@ -429,7 +429,7 @@ Thank you for shopping with Geets Beauty World!`,
       <div className="page-heading left-heading">
 
         <p className="eyebrow">
-          Geets Beauty World
+          Phewa Glow
         </p>
 
         <h1>
@@ -551,7 +551,7 @@ Thank you for shopping with Geets Beauty World!`,
 
                 <img
                   src="bank-qr.png"
-                  alt="Geets Beauty World Bank QR"
+                  alt="Phewa Glow Bank QR"
                   className="bank-qr"
                   width="180"
                   height="200"

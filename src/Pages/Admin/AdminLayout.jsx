@@ -59,7 +59,7 @@ export default function AdminLayout() {
             <Sparkles size={20} />
           </div>
           <div className="admin-brand-text">
-            <h3>Geets Beauty</h3>
+            <h3>Phewa Glow</h3>
             <span>Admin Suite</span>
           </div>
         </Link>

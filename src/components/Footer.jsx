@@ -53,7 +53,7 @@ export default function Footer() {
         {/* Brand & Mission Column */}
         <div className="footer-brand-col">
           <Link to="/" className="footer-brand">
-            GEETS <span>BEAUTY WORLD</span>
+            PHEWA <span>GLOW</span>
           </Link>
 
           <p className="footer-bio-text">
@@ -71,9 +71,9 @@ export default function Footer() {
               <MessageCircle size={15} />
               <span>WhatsApp Support</span>
             </a>
-            <a href="mailto:thegeets86@gmail.com" className="footer-contact-link">
+            <a href="mailto:contact@phewaglow.com" className="footer-contact-link">
               <Mail size={15} />
-              <span>thegeets86@gmail.com</span>
+              <span>contact@phewaglow.com</span>
             </a>
           </div>
 
@@ -121,7 +121,7 @@ export default function Footer() {
           <Link to="/shop">Shop Online</Link>
           <Link to="/wishlist">My Wishlist</Link>
           <Link to="/profile">My Orders & Profile</Link>
-          <Link to="/about">About Geets Beauty</Link>
+          <Link to="/about">About Phewa Glow</Link>
           <Link to="/contact">Contact & Store Location</Link>
         </div>
 
@@ -156,7 +156,7 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <div>
-          © {new Date().getFullYear()} <strong>Geets Beauty World</strong> (Nepal). All Rights Reserved.
+          © {new Date().getFullYear()} <strong>Phewa Glow</strong> (Nepal). All Rights Reserved.
         </div>
         <div className="footer-bottom-links">
           <span>100% Authentic Products</span>

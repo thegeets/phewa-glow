@@ -6,6 +6,7 @@ const OrderContext = createContext(null);
 
 const DEFAULT_COUPONS = [
   { code: "GLOW20", discountPercent: 20, minSpend: 1500, description: "20% OFF on orders over Rs. 1,500", isActive: true },
+  { code: "PHEWA10", discountPercent: 10, minSpend: 0, description: "10% OFF on all items", isActive: true },
   { code: "GEETS10", discountPercent: 10, minSpend: 0, description: "10% OFF on all items", isActive: true },
   { code: "WELCOME500", discountFlat: 500, minSpend: 3000, description: "Flat Rs. 500 OFF on orders over Rs. 3,000", isActive: true },
   { code: "FESTIVE15", discountPercent: 15, minSpend: 2000, description: "15% Festive discount", isActive: true },

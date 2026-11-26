@@ -38,7 +38,7 @@ export default function Login() {
 
       const res = await signup(name, email, password);
       if (res.success) {
-        setSuccess("Account created successfully! Welcome to Geets Beauty.");
+        setSuccess("Account created successfully! Welcome to Phewa Glow.");
         setTimeout(() => navigate("/"), 1200);
       } else {
         setError(res.message);
@@ -447,7 +447,7 @@ export default function Login() {
         </div>
 
         <div style={{ textAlign: "center", marginTop: "22px", fontSize: "13px", color: "var(--text-muted, #6e565f)" }}>
-          {isSignUp ? "Already have a customer account?" : "New to Geets Beauty?"}{" "}
+          {isSignUp ? "Already have a customer account?" : "New to Phewa Glow?"}{" "}
           <button
             type="button"
             onClick={() => {

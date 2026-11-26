@@ -84,7 +84,7 @@ export default function SiteReviewForm() {
           id="siteReviewComment"
           value={comment}
           onChange={(event) => setComment(event.target.value)}
-          placeholder="Share your experience with Geets Beauty..."
+          placeholder="Share your experience with Phewa Glow..."
           rows="3"
         />
 
