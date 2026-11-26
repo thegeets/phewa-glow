@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingBag, ArrowRight } from "lucide-react";
 import { useCart } from "../context/CartContext.jsx";
+import { normalizeProductImage } from "../utils/imageHelper.js";
 import "./FloatingCart.css";
 
 export default function FloatingCart() {
@@ -38,8 +39,12 @@ export default function FloatingCart() {
         <div className="floating-cart-product">
 
           <img
-            src={lastAddedProduct.image}
+            src={normalizeProductImage(lastAddedProduct.image)}
             alt={lastAddedProduct.name}
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = "/phewa-glow-logo.svg";
+            }}
           />
 
         </div>

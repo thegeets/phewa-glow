@@ -1,5 +1,14 @@
 const Product = require("../models/Product");
 
+const normalizeImg = (img) => {
+  if (!img) return "/phewa-glow-logo.svg";
+  let clean = String(img).trim();
+  if (clean.startsWith("http://") || clean.startsWith("https://")) return clean;
+  clean = clean.replace(/^\/?public\//i, "").replace(/^\/+/, "");
+  if (clean.toLowerCase().startsWith("products/")) return "/" + clean;
+  return "/products/" + clean;
+};
+
 // @desc    Get all products (with optional filtering)
 // @route   GET /api/products
 // @access  Public
@@ -122,13 +131,13 @@ const createProduct = async (req, res) => {
       name: name.trim(),
       category: category.trim(),
       subcategory: subcategory ? subcategory.trim() : "General",
-      brand: brand ? brand.trim() : "Geets Beauty",
+      brand: brand ? brand.trim() : "PhewaGlow",
       price: Number(price),
       oldPrice: oldPrice ? Number(oldPrice) : null,
       rating: rating ? Number(rating) : 4.8,
       badge: badge ? badge.trim() : "New",
-      image: image.trim(),
-      hoverImage: hoverImage ? hoverImage.trim() : "",
+      image: normalizeImg(image),
+      hoverImage: hoverImage ? normalizeImg(hoverImage) : "",
       description: description ? description.trim() : "Premium beauty formulation for radiant, healthy glow.",
       stock: numStock,
       inStock: numStock > 0,
@@ -196,8 +205,8 @@ const updateProduct = async (req, res) => {
     if (oldPrice !== undefined) product.oldPrice = oldPrice ? Number(oldPrice) : null;
     if (rating !== undefined) product.rating = Number(rating);
     if (badge !== undefined) product.badge = badge.trim();
-    if (image !== undefined) product.image = image.trim();
-    if (hoverImage !== undefined) product.hoverImage = hoverImage.trim();
+    if (image !== undefined) product.image = normalizeImg(image);
+    if (hoverImage !== undefined) product.hoverImage = hoverImage ? normalizeImg(hoverImage) : "";
     if (description !== undefined) product.description = description.trim();
     if (stock !== undefined) {
       product.stock = Number(stock);

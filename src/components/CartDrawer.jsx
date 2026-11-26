@@ -1,6 +1,7 @@
 import { X, Minus, Plus, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { normalizeProductImage } from "../utils/imageHelper";
 
 export default function CardDrawer({ isOpen, onClose }) {
   const {
@@ -34,7 +35,14 @@ export default function CardDrawer({ isOpen, onClose }) {
             <div className="drawer-items">
               {cart.map((item) => (
                 <div className="drawer-item" key={item.id}>
-                  <img src={item.image} alt={item.name} />
+                  <img
+                    src={normalizeProductImage(item.image)}
+                    alt={item.name}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = "/phewa-glow-logo.svg";
+                    }}
+                  />
 
                   <div className="drawer-item-info">
                     <h3>{item.name}</h3>

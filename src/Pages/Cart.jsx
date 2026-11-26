@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import { useCart } from "../context/CartContext.jsx";
+import { normalizeProductImage } from "../utils/imageHelper.js";
 import "./Cart.css";
 
 export default function Cart() {
@@ -120,7 +121,7 @@ export default function Cart() {
                 {/* IMAGE */}
                 <div className="cart-image">
                   <img
-                    src={item.image}
+                    src={normalizeProductImage(item.image)}
                     alt={item.name}
                     onError={(event) => {
                       event.currentTarget.src =

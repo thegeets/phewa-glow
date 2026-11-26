@@ -5,6 +5,7 @@ import { useProducts } from "../context/ProductContext";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
 import { useToast } from "../context/ToastContext";
+import { normalizeProductImage } from "../utils/imageHelper";
 import ProductReviews from "../components/ProductReviews";
 import ProductGrid from "../components/ProductGrid";
 
@@ -31,13 +32,7 @@ export default function ProductDetails() {
     .filter((item) => String(item.id) !== String(id) && (item.category === product?.category || true))
     .slice(0, 4);
 
-  const formatImg = (img) => {
-    if (!img) return "/phewa-glow-logo.svg";
-    let clean = String(img).trim();
-    if (clean.startsWith("public/")) return "/" + clean.replace(/^public\//, "");
-    if (!clean.startsWith("/") && !clean.startsWith("http")) return "/" + clean;
-    return clean;
-  };
+  const formatImg = (img) => normalizeProductImage(img);
 
   const handleAddToCart = (event) => {
     if (!product) return;

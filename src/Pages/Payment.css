@@ -1,860 +1,571 @@
 /* =========================================
-   PAYMENT PAGE
+   PHEWA GLOW - PAYMENT PAGE STYLES
+   Theme Colors:
+   Primary: #bd6975 / #8d4858
+   Background Soft: #fdf2f4 / #faf4f5
+   Borders: #eadbdd
+   Text: #342528 / #756467
 ========================================= */
-
-.payment-page {
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-
-  padding: 85px 40px 100px;
-
-  color: #342528;
-
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-}
 
 /* =========================================
-   HEADER
+   PAYMENT METHOD SELECTOR (3 CARDS)
 ========================================= */
 
-.payment-header {
-  margin-bottom: 42px;
+.payment-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 18px 0 28px;
 }
 
-.payment-eyebrow {
-  margin: 0 0 12px;
+.payment-method-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 16px;
+  background: #ffffff;
+  border: 1.5px solid #eadbdd;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  user-select: none;
+}
 
+.payment-method-card:hover:not(.disabled) {
+  border-color: #bd6975;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(189, 105, 117, 0.12);
+}
+
+.payment-method-card.active {
+  border-color: #bd6975;
+  background: #fdf2f4;
+  box-shadow: 0 4px 16px rgba(189, 105, 117, 0.14);
+}
+
+.payment-method-card.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.payment-method-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.payment-method-radio input[type="radio"] {
+  accent-color: #bd6975;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.payment-method-card.disabled .payment-method-radio input[type="radio"] {
+  cursor: not-allowed;
+}
+
+.payment-method-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #faf4f5;
   color: #bd6975;
+  transition: all 0.2s ease;
+}
 
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
+.payment-method-card.active .payment-method-icon {
+  background: #bd6975;
+  color: #ffffff;
+}
 
-  font-size: 12px;
+.payment-method-icon.khalti-icon {
+  background: #f5f0fb;
+  color: #5c2d91;
+}
 
+.payment-badge-popular {
+  margin-left: auto;
+  font-size: 11px;
   font-weight: 700;
-
-  letter-spacing: 3px;
-
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #bd6975;
+  color: #ffffff;
+  letter-spacing: 0.3px;
   text-transform: uppercase;
 }
 
-.payment-title {
-  margin: 0 0 8px;
-
-  font-family:
-    "Playfair Display",
-    Georgia,
-    serif;
-
-  font-size: clamp(48px, 6vw, 68px);
-
-  line-height: 1.05;
-
-  font-weight: 500;
-
-  color: #342528;
-}
-
-.payment-subtitle {
-  margin: 0;
-
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 16px;
-
-  line-height: 1.6;
-
-  color: #756467;
-}
-
-/* =========================================
-   SECTION
-========================================= */
-
-.payment-section,
-.online-payment-section,
-.payment-summary {
-  margin-bottom: 42px;
-}
-
-.section-title {
-  margin: 0 0 22px;
-
-  font-family:
-    "Playfair Display",
-    Georgia,
-    serif;
-
-  font-size: 36px;
-
-  line-height: 1.15;
-
-  font-weight: 500;
-
-  color: #342528;
-}
-
-.section-description {
-  margin: -8px 0 24px;
-
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 15px;
-
-  line-height: 1.6;
-
-  color: #756467;
-}
-
-/* =========================================
-   PAYMENT OPTIONS
-========================================= */
-
-.payment-option {
-  display: flex;
-
-  align-items: flex-start;
-
-  gap: 12px;
-
-  width: 100%;
-
-  padding: 17px 20px;
-
-  margin-bottom: 12px;
-
-  border: 1px solid #eadbdd;
-
-  border-radius: 12px;
-
-  background: #fff;
-
-  cursor: pointer;
-
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
-}
-
-.payment-option:hover {
-  border-color: #c98a94;
-}
-
-.payment-option.selected {
-  border-color: #bd6975;
-
-  background: #fffafb;
-
-  box-shadow:
-    0 8px 25px rgba(124, 63, 75, 0.08);
-}
-
-.payment-option input {
-  width: 16px;
-
-  height: 16px;
-
-  margin-top: 3px;
-
-  accent-color: #7c3f4b;
-
-  cursor: pointer;
-}
-
-.payment-option-content {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 5px;
-}
-
-.payment-option-title {
-  display: flex;
-
-  align-items: center;
-
-  gap: 8px;
-
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 16px;
-
-  line-height: 1.4;
-
+.payment-badge-soon {
+  margin-left: auto;
+  font-size: 10px;
   font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  border: 1px solid #cbd5e1;
+}
 
+.payment-method-content strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
   color: #342528;
+  margin-bottom: 4px;
 }
 
-.payment-option-title svg {
-  color: #8d4858;
-}
-
-.payment-option-description {
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 14px;
-
-  line-height: 1.5;
-
+.payment-method-content p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
   color: #756467;
 }
 
 /* =========================================
-   QR PAYMENT
+   BANK QR PAYMENT SECTION
 ========================================= */
 
-.online-payment-section {
-  padding-top: 5px;
-}
-
-/* Old QR container */
-.qr-container {
-  width: 145px;
-
-  min-height: 145px;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  margin: 25px 0;
-
-  padding: 15px;
-
+.qr-payment-card {
+  background: #ffffff;
   border: 1px solid #eadbdd;
-
-  border-radius: 5px;
-
-  background: #fff;
+  border-radius: 20px;
+  padding: 28px 30px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+  margin-bottom: 24px;
 }
 
-.payment-qr {
-  width: 90px;
+.qr-payment-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #342528;
+  margin: 0 0 8px;
+}
 
-  height: 90px;
-
-  max-width: 90px;
-
-  max-height: 90px;
-
-  object-fit: contain;
+.qr-payment-card .qr-card-subtitle {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #756467;
+  line-height: 1.5;
 }
 
 /* =========================================
-   ACTUAL BANK QR USED IN PAYMENT.JSX
+   CENTERED QR CODE (ABOUT 250px)
 ========================================= */
 
-.qr-box {
-  width: 120px !important;
+.bank-qr-center-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 18px 0 24px;
+  padding: 20px;
+  background: #faf4f5;
+  border-radius: 18px;
+  border: 1px dashed #eadbdd;
+}
 
-  height: 120px !important;
-
-  min-width: 120px !important;
-
-  min-height: 120px !important;
-
-  max-width: 120px !important;
-
-  max-height: 120px !important;
-
-  padding: 10px !important;
-
-  margin: 20px 0 !important;
-
-  display: flex !important;
-
-  align-items: center !important;
-
-  justify-content: center !important;
-
-  overflow: hidden !important;
-
+.bank-qr-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 250px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 12px;
   border: 1px solid #eadbdd;
-
-  border-radius: 5px;
-
-  background: #fff;
-
+  box-shadow: 0 6px 20px rgba(189, 105, 117, 0.1);
   box-sizing: border-box;
 }
 
-.qr-box .bank-qr {
-  display: block !important;
-
-  width: 70px !important;
-
-  height: 70px !important;
-
-  min-width: 70px !important;
-
-  min-height: 70px !important;
-
-  max-width: 70px !important;
-
-  max-height: 70px !important;
-
+.bank-qr-frame img.bank-qr-img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 226px !important;
+  max-height: 226px !important;
   object-fit: contain !important;
-
-  flex: 0 0 70px !important;
+  display: block !important;
+  border-radius: 6px;
 }
 
-.qr-fallback {
-  margin: 0;
-
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 14px;
-
+.qr-caption {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
   color: #8d4858;
 }
 
-/* =========================================
-   QR INSTRUCTION
-========================================= */
-
-.qr-instruction {
+.qr-fallback-card {
   display: flex;
-
+  flex-direction: column;
   align-items: center;
-
-  justify-content: space-between;
-
-  max-width: 500px;
-
-  margin: 20px 0 30px;
-
-  padding: 17px 20px;
-
-  border-radius: 10px;
-
-  background: #f8eeee;
-}
-
-.qr-instruction strong {
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 15px;
-
-  color: #756467;
-}
-
-.qr-instruction span {
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 18px;
-
-  font-weight: 700;
-
-  color: #342528;
-}
-
-/* =========================================
-   AMOUNT
-========================================= */
-
-.payment-amount {
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  max-width: 500px;
-
-  margin: 20px 0 30px;
-
-  padding: 17px 20px;
-
-  border-radius: 10px;
-
-  background: #f8eeee;
-}
-
-.payment-amount span {
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 15px;
-
-  color: #756467;
-}
-
-.payment-amount strong {
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 18px;
-
-  font-weight: 700;
-
-  color: #342528;
-}
-
-/* =========================================
-   UPLOAD
-========================================= */
-
-.upload-section {
-  max-width: 700px;
-}
-
-.upload-title {
-  display: flex;
-
-  align-items: center;
-
-  gap: 8px;
-
-  margin: 0 0 8px;
-
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 17px;
-
-  line-height: 1.4;
-
-  font-weight: 700;
-
-  color: #342528;
-}
-
-.upload-title svg {
-  color: #8d4858;
-}
-
-.upload-description {
-  margin: 0 0 15px;
-
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 14px;
-
-  line-height: 1.6;
-
-  color: #756467;
-}
-
-.payment-file {
-  display: block;
-
-  width: 100%;
-
-  max-width: 500px;
-
-  padding: 10px;
-
-  border: 1px solid #eadbdd;
-
-  border-radius: 8px;
-
+  justify-content: center;
+  text-align: center;
+  padding: 24px 16px;
   background: #fff;
-
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 14px;
-
-  color: #342528;
+  border-radius: 12px;
+  border: 1px solid #eadbdd;
+  color: #8d4858;
+  width: 100%;
 }
 
-.file-selected {
-  display: flex;
-
-  align-items: center;
-
-  gap: 7px;
-
-  margin-top: 12px;
-
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 14px;
-
-  color: #47754d;
+.qr-fallback-card p {
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 /* =========================================
-   MESSAGE
+   BANK ACCOUNT DETAILS & COPY BUTTON
 ========================================= */
 
-.payment-message {
+.bank-account-details-card {
+  background: #ffffff;
+  border: 1.5px solid #eadbdd;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 
+.bank-detail-row {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-
-  gap: 9px;
-
-  margin: 20px 0;
-
-  padding: 14px 17px;
-
-  border-radius: 9px;
-
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
+  gap: 12px;
   font-size: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #f1e6e8;
+}
 
+.bank-detail-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.bank-detail-row .detail-label {
+  color: #756467;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.bank-detail-row .detail-value {
+  color: #342528;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: right;
+}
+
+.account-number-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-number-wrapper .account-num {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  color: #bd6975;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 1px solid #bd6975;
+  background: #ffffff;
+  color: #bd6975;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.copy-btn:hover {
+  background: #bd6975;
+  color: #ffffff;
+}
+
+.copy-btn.copied {
+  background: #059669;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+/* =========================================
+   AMOUNT TO PAY ROW (SPACING FIX)
+========================================= */
+
+.payment-amount-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  padding: 14px 20px !important;
+  background: #faf4f5 !important;
+  border-radius: 12px !important;
+  border: 1px solid #eadbdd !important;
+  margin: 16px 0 24px !important;
+  box-sizing: border-box !important;
+}
+
+.payment-amount-row .payment-amount-label {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #756467 !important;
+}
+
+.payment-amount-row .payment-amount-val {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: #bd6975 !important;
+}
+
+/* =========================================
+   STYLED UPLOAD BOX
+========================================= */
+
+.styled-upload-container {
+  margin-top: 18px;
+}
+
+.upload-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #342528;
+}
+
+.upload-section-title svg {
+  color: #bd6975;
+}
+
+.upload-section-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #756467;
   line-height: 1.5;
 }
 
-.payment-message.error {
-  background: #fff0f0;
-
-  color: #9a3f4f;
+.hidden-file-input {
+  display: none !important;
 }
 
-.payment-message.success {
-  background: #eef8f0;
-
-  color: #47754d;
-}
-
-/* =========================================
-   ORDER SUMMARY
-========================================= */
-
-.payment-summary {
-  max-width: 700px;
-
-  padding: 30px;
-
-  border: 1px solid #eadbdd;
-
-  border-radius: 14px;
-
-  background: #fff;
-}
-
-.summary-title {
-  margin: 0 0 25px;
-
-  font-family:
-    "Playfair Display",
-    Georgia,
-    serif;
-
-  font-size: 36px;
-
-  line-height: 1.15;
-
-  font-weight: 500;
-
-  color: #342528;
-}
-
-.summary-row {
+.upload-dropzone {
   display: flex;
-
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 20px;
+  border: 2px dashed #eadbdd;
+  border-radius: 16px;
+  background: #faf4f5;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  user-select: none;
+}
 
-  justify-content: space-between;
+.upload-dropzone:hover {
+  border-color: #bd6975;
+  background: #fdf2f4;
+  transform: translateY(-1px);
+}
 
-  padding: 10px 0;
+.upload-dropzone.dragging {
+  border-color: #bd6975;
+  background: #fdf2f4;
+  box-shadow: 0 0 0 4px rgba(189, 105, 117, 0.15);
+}
 
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
+.upload-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #bd6975;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(189, 105, 117, 0.12);
+  transition: transform 0.2s ease;
+}
 
-  font-size: 15px;
+.upload-dropzone:hover .upload-icon-wrapper {
+  transform: scale(1.08);
+}
 
+.upload-dropzone-text .upload-prompt {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #342528;
+  margin-bottom: 4px;
+}
+
+.upload-dropzone-text .upload-subtext {
+  display: block;
+  font-size: 12px;
   color: #756467;
 }
 
-.summary-row strong {
-  color: #342528;
-
-  font-weight: 700;
+/* Upload Preview Box */
+.upload-preview-box {
+  background: #ffffff;
+  border: 1.5px solid #eadbdd;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
 }
 
-.summary-divider {
-  width: 100%;
-
-  height: 1px;
-
-  margin: 15px 0;
-
-  background: #eadbdd;
-}
-
-.summary-total {
+.upload-preview-header {
   display: flex;
-
-  align-items: center;
-
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1e6e8;
+  margin-bottom: 14px;
+}
 
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 18px;
-
-  font-weight: 700;
-
+.upload-preview-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
   color: #342528;
+}
+
+.upload-preview-meta strong {
+  color: #059669;
+}
+
+.upload-filename {
+  color: #756467;
+  font-size: 12px;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-change-screenshot {
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-change-screenshot:hover {
+  border-color: #bd6975;
+  color: #bd6975;
+  background: #fdf2f4;
+}
+
+.upload-preview-thumb {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-height: 280px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #faf4f5;
+  border: 1px solid #eadbdd;
+}
+
+.upload-preview-thumb img {
+  max-width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* Upload Inline Error & Warnings */
+.upload-error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 /* =========================================
-   BUTTONS
+   ORDER SUMMARY PAYMENT ROW (SPACING FIX)
 ========================================= */
 
-.payment-actions {
-  display: flex;
-
-  align-items: center;
-
-  gap: 15px;
-
-  margin-top: 30px;
+.summary-row.payment-summary-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin-top: 12px !important;
+  padding-top: 12px !important;
+  border-top: 1px dashed #eadbdd !important;
+  font-size: 14px !important;
 }
 
-.back-to-cart {
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 8px;
-
-  padding: 14px 22px;
-
-  border: 1px solid #eadbdd;
-
-  border-radius: 999px;
-
-  background: #fff;
-
-  color: #7c3f4b;
-
-  text-decoration: none;
-
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 14px;
-
-  font-weight: 700;
-
-  transition: all 0.25s ease;
+.summary-row.payment-summary-row span {
+  color: #756467 !important;
 }
 
-.back-to-cart:hover {
-  border-color: #bd6975;
-
-  background: #fff8f9;
-}
-
-.confirm-payment-btn {
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 8px;
-
-  padding: 15px 28px;
-
-  border: none;
-
-  border-radius: 999px;
-
-  background: #bd6975;
-
-  color: #fff;
-
-  font-family:
-    Inter,
-    Arial,
-    sans-serif;
-
-  font-size: 15px;
-
-  font-weight: 700;
-
-  cursor: pointer;
-
-  transition: all 0.25s ease;
-}
-
-.confirm-payment-btn:hover {
-  background: #9f5260;
-
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 8px 20px rgba(124, 63, 75, 0.18);
+.summary-row.payment-summary-row strong {
+  color: #bd6975 !important;
+  font-weight: 700 !important;
 }
 
 /* =========================================
-   MOBILE
+   RESPONSIVE ADJUSTMENTS
 ========================================= */
 
 @media (max-width: 768px) {
-
-  .payment-page {
-    padding: 55px 20px 80px;
+  .payment-methods-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .payment-title {
-    font-size: 48px;
+  .qr-payment-card {
+    padding: 20px 16px;
   }
 
-  .section-title {
-    font-size: 30px;
-  }
-
-  .summary-title {
-    font-size: 30px;
-  }
-
-  .payment-amount {
+  .bank-detail-row {
     flex-direction: column;
-
     align-items: flex-start;
-
-    gap: 6px;
+    gap: 4px;
   }
 
-  .payment-actions {
-    flex-direction: column;
-
-    align-items: stretch;
-  }
-
-  .back-to-cart,
-  .confirm-payment-btn {
-    width: 100%;
-  }
-
-  .qr-container {
-    width: 100%;
-
-    max-width: 280px;
-  }
-
-  /* Actual bank QR on mobile */
-  .qr-box {
-    width: 120px !important;
-
-    height: 120px !important;
-
-    max-width: 120px !important;
-
-    max-height: 120px !important;
-  }
-
-  .qr-box .bank-qr {
-    width: 70px !important;
-
-    height: 70px !important;
-
-    max-width: 70px !important;
-
-    max-height: 70px !important;
-  }
-  .qr-box {
-  width: 90px !important;
-  height: 90px !important;
-  min-width: 90px !important;
-  min-height: 90px !important;
-  max-width: 90px !important;
-  max-height: 90px !important;
-  padding: 5px !important;
-  overflow: hidden !important;
-}
-
-  .qr-box img.bank-qr {
-    width: 50px !important;
-    height: 50px !important;
-    min-width: 50px !important;
-    min-height: 50px !important;
-    max-width: 50px !important;
-    max-height: 50px !important;
-    display: block !important;
-    object-fit: contain !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .payment-page {
-    padding: 28px 12px 90px;
-  }
-
-  .payment-title {
-    font-size: clamp(30px, 8vw, 40px);
-  }
-
-  .section-title,
-  .summary-title {
-    font-size: clamp(22px, 6vw, 26px);
-  }
-
-  .payment-option {
-    padding: 12px 12px;
-  }
-
-  .payment-summary {
-    padding: 18px 12px;
-    border-radius: 14px;
-  }
-
-  .qr-instruction {
-    padding: 12px 12px;
+  .bank-detail-row .detail-value {
+    text-align: left;
   }
 }

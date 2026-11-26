@@ -2,7 +2,7 @@ const BASE_URL = "http://localhost:5000/api";
 
 const runSecurityTests = async () => {
   console.log("=================================================");
-  console.log("🛡️  RUNNING GEETS BEAUTY WORLD SECURITY AUDIT SUITE");
+  console.log("🛡️  RUNNING PHEWAGLOW SECURITY AUDIT SUITE");
   console.log("=================================================\n");
 
   let passed = 0;

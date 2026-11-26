@@ -6,8 +6,8 @@ export const products = [
     "price": 1299,
     "rating": 4.8,
     "badge": "Best Seller",
-    "image": "public/Hydrating Glow Serum.png",
-    "hoverImage": "public/Hydrating Glow Serum.1.png",
+    "image": "/products/Hydrating Glow Serum.png",
+    "hoverImage": "/products/Hydrating Glow Serum.1.png",
     "description": "A lightweight serum for hydrated and radiant-looking skin.",
     "inStock": true,
     "stock": 15
@@ -20,8 +20,8 @@ export const products = [
     "oldPrice": 1499,
     "rating": 4.7,
     "badge": "Popular",
-    "image": "public/vitamin c brightening serum.png",
-    "hoverImage": "public/Vitamin C Brightening Serum22.png",
+    "image": "/products/vitamin c brightening serum.png",
+    "hoverImage": "/products/Vitamin C Brightening Serum22.png",
     "description": "Brightening serum for a fresh and glowing complexion.",
     "inStock": true,
     "stock": 15
@@ -33,8 +33,8 @@ export const products = [
     "price": 1099,
     "rating": 4.9,
     "badge": "Trending",
-    "image": "public/Hyaluronic Acid Serum.jpeg",
-    "hoverImage": "public/Hyaluronic Acid Serum.1.png",
+    "image": "/products/Hyaluronic Acid Serum.jpeg",
+    "hoverImage": "/products/Hyaluronic Acid Serum.1.png",
     "description": "Deeply hydrating serum for soft and plump-looking skin.",
     "inStock": true,
     "stock": 15
@@ -46,8 +46,8 @@ export const products = [
     "price": 999,
     "rating": 4.8,
     "badge": "Best Seller",
-    "image": "public/Niacinamide Face Serum.png",
-    "hoverImage": "public/Niacinamide Face Serum1.png",
+    "image": "/products/Niacinamide Face Serum.png",
+    "hoverImage": "/products/Niacinamide Face Serum1.png",
     "description": "Lightweight serum designed for balanced-looking skin.",
     "inStock": true,
     "stock": 15
@@ -59,8 +59,8 @@ export const products = [
     "price": 899,
     "rating": 4.6,
     "badge": "New",
-    "image": "public/Salicylic Acid Serum.png",
-    "hoverImage": "public/Salicylic Acid Face Wash2.jpg",
+    "image": "/products/Salicylic Acid Serum.png",
+    "hoverImage": "/products/Salicylic Acid Face Wash2.jpg",
     "description": "Gentle exfoliating serum for clearer-looking skin.",
     "inStock": true,
     "stock": 15
@@ -72,8 +72,8 @@ export const products = [
     "price": 1499,
     "rating": 4.7,
     "badge": "Premium",
-    "image": "public/Retinol Night Serum.png",
-    "hoverImage": "public/Retinol Night Serum.1.jpg",
+    "image": "/products/Retinol Night Serum.png",
+    "hoverImage": "/products/Retinol Night Serum.1.jpg",
     "description": "Night serum designed to support smoother-looking skin.",
     "inStock": false,
     "stock": 0
@@ -85,8 +85,8 @@ export const products = [
     "price": 599,
     "rating": 4.5,
     "badge": "Popular",
-    "image": "public/Rose Water Face Mist.png",
-    "hoverImage": "public/Rose Water Face Mist.1.jpg",
+    "image": "/products/Rose Water Face Mist.png",
+    "hoverImage": "/products/Rose Water Face Mist.1.jpg",
     "description": "Refreshing face mist for an instant boost of hydration.",
     "inStock": true,
     "stock": 15
@@ -99,7 +99,7 @@ export const products = [
     "oldPrice": 699,
     "rating": 4.6,
     "badge": "Best Seller",
-    "image": "public/Aloe Vera Gel.png",
+    "image": "/products/Aloe Vera Gel.png",
      hoverImage: "public/Aloe Vera Gel.1.png",
     "description": "Cooling aloe gel for a refreshed and moisturized feel.",
     "inStock": true,
@@ -112,7 +112,7 @@ export const products = [
     "price": 1099,
     "rating": 4.9,
     "badge": "Best Seller",
-    "image": "public/Daily Sunscreen SPF 50.png",
+    "image": "/products/Daily Sunscreen SPF 50.png",
     "description": "Lightweight daily sunscreen with a comfortable finish.",
     "inStock": true,
     "stock": 15
@@ -124,7 +124,7 @@ export const products = [
     "price": 1199,
     "rating": 4.8,
     "badge": "Trending",
-    "image": "public/Matte Sunscreen SPF 50.png",
+    "image": "/products/Matte Sunscreen SPF 50.png",
     "description": "Lightweight sunscreen with a soft matte finish.",
     "inStock": true,
     "stock": 15
@@ -136,7 +136,7 @@ export const products = [
     "price": 899,
     "rating": 4.7,
     "badge": "Popular",
-    "image": "public/Hydrating Face Cream.png",
+    "image": "/products/Hydrating Face Cream.png",
     "description": "Moisturizing face cream for soft and comfortable skin.",
     "inStock": true,
     "stock": 15
@@ -149,8 +149,8 @@ export const products = [
     "oldPrice": 1199,
     "rating": 4.6,
     "badge": "Sale",
-    "image": "public/Rose Glow Face Cream.jpg",
-    "hoverImage": "public/Rose Glow Face Cream.11.png",
+    "image": "/products/Rose Glow Face Cream.jpg",
+    "hoverImage": "/products/Rose Glow Face Cream.11.png",
     "description": "Nourishing cream for a fresh and glowing complexion.",
     "inStock": true,
     "stock": 15
@@ -162,7 +162,7 @@ export const products = [
     "price": 999,
     "rating": 4.7,
     "badge": "New",
-    "image": "public/Vitamin C Face Cream.png",
+    "image": "/products/Vitamin C Face Cream.png",
     "description": "Brightening moisturizer for a radiant-looking finish.",
     "inStock": true,
     "stock": 15
@@ -174,7 +174,7 @@ export const products = [
     "price": 1199,
     "rating": 4.9,
     "badge": "Best Seller",
-    "image": "public/Ceramide Moisturizer.png",
+    "image": "/products/Ceramide Moisturizer.png",
     "description": "Barrier-supporting moisturizer for hydrated-looking skin.",
     "inStock": true,
     "stock": 15
@@ -186,7 +186,7 @@ export const products = [
     "price": 799,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Oil Free Moisturizer.png",
+    "image": "/products/Oil Free Moisturizer.png",
     "description": "Lightweight moisturizer with a non-greasy feel.",
     "inStock": false,
     "stock": 0
@@ -198,7 +198,7 @@ export const products = [
     "price": 849,
     "rating": 4.7,
     "badge": "Trending",
-    "image": "public/Gel Face Moisturizer.png",
+    "image": "/products/Gel Face Moisturizer.png",
     "description": "Fresh gel moisturizer for everyday hydration.",
     "inStock": true,
     "stock": 15
@@ -210,7 +210,7 @@ export const products = [
     "price": 1299,
     "rating": 4.8,
     "badge": "Premium",
-    "image": "public/Night Repair Cream.png",
+    "image": "/products/Night Repair Cream.png",
     "description": "Rich night cream for nourished-looking skin.",
     "inStock": true,
     "stock": 15
@@ -223,8 +223,8 @@ export const products = [
     "oldPrice": 1699,
     "rating": 4.7,
     "badge": "Popular",
-    "image": "public/Anti Aging Face Cream.png",
-    "hoverImage": "public/Anti Aging Face Cream.1.png",
+    "image": "/products/Anti Aging Face Cream.png",
+    "hoverImage": "/products/Anti Aging Face Cream.1.png",
     "description": "Nourishing cream designed for smoother-looking skin.",
     "inStock": true,
     "stock": 15
@@ -236,7 +236,7 @@ export const products = [
     "price": 949,
     "rating": 4.6,
     "badge": "New",
-    "image": "public/Brightening Face Cream.png",
+    "image": "/products/Brightening Face Cream.png",
     "description": "Daily cream for a fresh and radiant appearance.",
     "inStock": true,
     "stock": 15
@@ -248,7 +248,7 @@ export const products = [
     "price": 899,
     "rating": 4.5,
     "badge": "Popular",
-    "image": "public/Under Eye Cream.png",
+    "image": "/products/Under Eye Cream.png",
     "description": "Gentle eye cream for a refreshed-looking eye area.",
     "inStock": true,
     "stock": 15
@@ -260,7 +260,7 @@ export const products = [
     "price": 999,
     "rating": 4.7,
     "badge": "Trending",
-    "image": "public/Caffeine Eye Cream.jpg",
+    "image": "/products/Caffeine Eye Cream.jpg",
     "description": "Lightweight eye cream for a fresh-looking appearance.",
     "inStock": true,
     "stock": 15
@@ -272,7 +272,7 @@ export const products = [
     "price": 699,
     "rating": 4.8,
     "badge": "Best Seller",
-    "image": "public/Gentle Face Cleanser.png",
+    "image": "/products/Gentle Face Cleanser.png",
     "description": "Gentle daily cleanser that leaves skin feeling fresh.",
     "inStock": true,
     "stock": 15
@@ -284,7 +284,7 @@ export const products = [
     "price": 649,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Foaming Face Wash.jpg",
+    "image": "/products/Foaming Face Wash.jpg",
     "description": "Refreshing foaming cleanser for everyday use.",
     "inStock": true,
     "stock": 15
@@ -296,7 +296,7 @@ export const products = [
     "price": 749,
     "rating": 4.7,
     "badge": "New",
-    "image": "public/Vitamin C Face Wash.jpg",
+    "image": "/products/Vitamin C Face Wash.jpg",
     "description": "Brightening cleanser for a fresh-looking complexion.",
     "inStock": true,
     "stock": 15
@@ -308,8 +308,8 @@ export const products = [
     "price": 699,
     "rating": 4.7,
     "badge": "Best Seller",
-    "image": "public/Salicylic Acid Face Wash.jpg",
-    "hoverImage": "public/Salicylic Acid Face Wash2.jpg",
+    "image": "/products/Salicylic Acid Face Wash.jpg",
+    "hoverImage": "/products/Salicylic Acid Face Wash2.jpg",
     "description": "Clarifying cleanser for a clean and refreshed feel.",
     "oldPrice": 899,
     "inStock": true,
@@ -322,7 +322,7 @@ export const products = [
     "price": 649,
     "rating": 4.8,
     "badge": "Popular",
-    "image": "public/Hydrating Face Wash.jpg",
+    "image": "/products/Hydrating Face Wash.jpg",
     "description": "Creamy cleanser designed to maintain a comfortable feel.",
     "inStock": true,
     "stock": 15
@@ -334,7 +334,7 @@ export const products = [
     "price": 599,
     "rating": 4.5,
     "badge": "Trending",
-    "image": "public/Tea Tree Face Wash.jpg",
+    "image": "/products/Tea Tree Face Wash.jpg",
     "description": "Refreshing face wash for daily cleansing.",
     "inStock": true,
     "stock": 15
@@ -346,7 +346,7 @@ export const products = [
     "price": 699,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Charcoal Face Wash.jpg",
+    "image": "/products/Charcoal Face Wash.jpg",
     "description": "Deep cleansing face wash for a fresh feel.",
     "inStock": true,
     "stock": 15
@@ -358,7 +358,7 @@ export const products = [
     "price": 999,
     "rating": 4.8,
     "badge": "Premium",
-    "image": "public/Gentle Cleansing Balm.png",
+    "image": "/products/Gentle Cleansing Balm.png",
     "description": "Melting cleansing balm for removing everyday makeup.",
     "inStock": true,
     "stock": 15
@@ -370,8 +370,8 @@ export const products = [
     "price": 799,
     "rating": 4.7,
     "badge": "Best Seller",
-    "image": "public/Micellar Cleansing Water.png",
-    "hoverImage": "public/Micellar Cleansing Water.1.jpg",
+    "image": "/products/Micellar Cleansing Water.png",
+    "hoverImage": "/products/Micellar Cleansing Water.1.jpg",
     "description": "Gentle micellar water for quick and easy cleansing.",
     "oldPrice": 999,
     "inStock": true,
@@ -384,7 +384,7 @@ export const products = [
     "price": 699,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Rose Face Toner.jpg",
+    "image": "/products/Rose Face Toner.jpg",
     "description": "Refreshing toner for a soft and hydrated feel.",
     "inStock": true,
     "stock": 15
@@ -396,7 +396,7 @@ export const products = [
     "price": 749,
     "rating": 4.8,
     "badge": "Best Seller",
-    "image": "public/Hydrating Face Toner.png",
+    "image": "/products/Hydrating Face Toner.png",
     "description": "Hydrating toner for comfortable everyday skincare.",
     "inStock": true,
     "stock": 15
@@ -408,7 +408,7 @@ export const products = [
     "price": 849,
     "rating": 4.7,
     "badge": "Trending",
-    "image": "public/Niacinamide Toner.jpg",
+    "image": "/products/Niacinamide Toner.jpg",
     "description": "Lightweight toner for balanced-looking skin.",
     "inStock": true,
     "stock": 15
@@ -420,7 +420,7 @@ export const products = [
     "price": 999,
     "rating": 4.6,
     "badge": "New",
-    "image": "public/AHA BHA Exfoliating Toner.jpg",
+    "image": "/products/AHA BHA Exfoliating Toner.jpg",
     "description": "Exfoliating toner for smoother-looking skin.",
     "inStock": true,
     "stock": 15
@@ -432,7 +432,7 @@ export const products = [
     "price": 699,
     "rating": 4.5,
     "badge": "Popular",
-    "image": "public/Green Tea Toner.jpg",
+    "image": "/products/Green Tea Toner.jpg",
     "description": "Refreshing toner with a lightweight feel.",
     "inStock": true,
     "stock": 15
@@ -444,7 +444,7 @@ export const products = [
     "price": 699,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Clay Face Mask.jpeg",
+    "image": "/products/Clay Face Mask.jpeg",
     "description": "Purifying clay mask for a refreshed complexion.",
     "inStock": true,
     "stock": 15
@@ -456,7 +456,7 @@ export const products = [
     "price": 299,
     "rating": 4.7,
     "badge": "Best Seller",
-    "image": "public/Hydrating Sheet Mask.png",
+    "image": "/products/Hydrating Sheet Mask.png",
     "description": "Quick hydration mask for soft-looking skin.",
     "inStock": true,
     "stock": 15
@@ -468,7 +468,7 @@ export const products = [
     "price": 299,
     "rating": 4.6,
     "badge": "New",
-    "image": "public/Vitamin C Sheet Mask.jpg",
+    "image": "/products/Vitamin C Sheet Mask.jpg",
     "description": "Brightening sheet mask for a fresh glow.",
     "inStock": true,
     "stock": 15
@@ -480,7 +480,7 @@ export const products = [
     "price": 249,
     "rating": 4.5,
     "badge": "Popular",
-    "image": "public/Aloe Sheet Mask.jpg",
+    "image": "/products/Aloe Sheet Mask.jpg",
     "description": "Soothing sheet mask for a refreshed feel.",
     "inStock": true,
     "stock": 15
@@ -492,7 +492,7 @@ export const products = [
     "price": 599,
     "rating": 4.6,
     "badge": "Trending",
-    "image": "public/Charcoal Face Mask.jpg",
+    "image": "/products/Charcoal Face Mask.jpg",
     "description": "Purifying mask for a clean and refreshed feeling.",
     "inStock": true,
     "stock": 15
@@ -504,7 +504,7 @@ export const products = [
     "price": 999,
     "rating": 4.8,
     "badge": "Best Seller",
-    "image": "public/Overnight Sleeping Mask.png",
+    "image": "/products/Overnight Sleeping Mask.png",
     "description": "Overnight mask for nourished and hydrated-looking skin.",
     "inStock": true,
     "stock": 15
@@ -516,7 +516,7 @@ export const products = [
     "price": 899,
     "rating": 4.6,
     "badge": "New",
-    "image": "public/Brightening Peel Mask.jpg",
+    "image": "/products/Brightening Peel Mask.jpg",
     "description": "Gentle peel mask for smoother-looking skin.",
     "inStock": true,
     "stock": 15
@@ -528,7 +528,7 @@ export const products = [
     "price": 649,
     "rating": 4.5,
     "badge": "Popular",
-    "image": "public/Gentle Face Scrub.jpeg",
+    "image": "/products/Gentle Face Scrub.jpeg",
     "description": "Gentle exfoliator for a smoother-looking complexion.",
     "inStock": true,
     "stock": 15
@@ -540,7 +540,7 @@ export const products = [
     "price": 699,
     "rating": 4.6,
     "badge": "Trending",
-    "image": "public/Coffee Face Scrub.png",
+    "image": "/products/Coffee Face Scrub.png",
     "description": "Refreshing coffee scrub for everyday exfoliation.",
     "inStock": true,
     "stock": 15
@@ -552,7 +552,7 @@ export const products = [
     "price": 649,
     "rating": 4.7,
     "badge": "Popular",
-    "image": "public/Rice Face Scrub.jpg",
+    "image": "/products/Rice Face Scrub.jpg",
     "description": "Gentle rice-based scrub for soft-looking skin.",
     "inStock": true,
     "stock": 15
@@ -564,7 +564,7 @@ export const products = [
     "price": 449,
     "rating": 4.5,
     "badge": "New",
-    "image": "public/Lip Scrub.jpg",
+    "image": "/products/Lip Scrub.jpg",
     "description": "Gentle lip exfoliator for smoother-looking lips.",
     "inStock": true,
     "stock": 15
@@ -576,7 +576,7 @@ export const products = [
     "price": 699,
     "rating": 4.8,
     "badge": "Best Seller",
-    "image": "public/Lip Sleeping Mask.jpg",
+    "image": "/products/Lip Sleeping Mask.jpg",
     "description": "Overnight lip mask for soft and moisturized lips.",
     "inStock": true,
     "stock": 15
@@ -588,7 +588,7 @@ export const products = [
     "price": 399,
     "rating": 4.7,
     "badge": "Popular",
-    "image": "public/Lip Balm SPF 30.jpg",
+    "image": "/products/Lip Balm SPF 30.jpg",
     "description": "Moisturizing lip balm with everyday sun protection.",
     "inStock": true,
     "stock": 15
@@ -600,7 +600,7 @@ export const products = [
     "price": 799,
     "rating": 4.6,
     "badge": "Trending",
-    "image": "public/Acne Spot Treatment.jpg",
+    "image": "/products/Acne Spot Treatment.jpg",
     "description": "Targeted skincare for blemish-prone areas.",
     "inStock": true,
     "stock": 15
@@ -612,7 +612,7 @@ export const products = [
     "price": 1099,
     "rating": 4.7,
     "badge": "New",
-    "image": "public/Pore Minimizing Serum.jpg",
+    "image": "/products/Pore Minimizing Serum.jpg",
     "description": "Lightweight serum for smoother-looking skin.",
     "inStock": true,
     "stock": 15
@@ -624,8 +624,8 @@ export const products = [
     "price": 799,
     "rating": 4.7,
     "badge": "New",
-    "image": "public/Velvet Matte Lipstick.jpg",
-    "hoverImage": "public/Velvet Matte Lipstick.1.png",
+    "image": "/products/Velvet Matte Lipstick.jpg",
+    "hoverImage": "/products/Velvet Matte Lipstick.1.png",
     "description": "Comfortable matte lipstick with rich color payoff.",
     "inStock": true,
     "stock": 15,
@@ -638,8 +638,8 @@ export const products = [
     "price": 1499,
     "rating": 4.8,
     "badge": "Trending",
-    "image": "public/Soft Blush Palette.png",
-    "hoverImage": "public/Soft Blush Palette2.jpg",
+    "image": "/products/Soft Blush Palette.png",
+    "hoverImage": "/products/Soft Blush Palette2.jpg",
     "description": "Versatile blush palette for natural everyday looks.",
     "oldPrice": 1899,
     "inStock": true,
@@ -652,7 +652,7 @@ export const products = [
     "price": 749,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Nude Lipstick.png",
+    "image": "/products/Nude Lipstick.png",
     "description": "Classic nude shade for effortless everyday makeup.",
     "inStock": true,
     "stock": 15
@@ -664,7 +664,7 @@ export const products = [
     "price": 799,
     "rating": 4.7,
     "badge": "Best Seller",
-    "image": "public/Rose Pink Lipstick.png",
+    "image": "/products/Rose Pink Lipstick.png",
     "description": "Soft rose-pink lipstick with a smooth finish.",
     "inStock": true,
     "stock": 15
@@ -676,7 +676,7 @@ export const products = [
     "price": 849,
     "rating": 4.8,
     "badge": "Popular",
-    "image": "public/Red Velvet Lipstick.png",
+    "image": "/products/Red Velvet Lipstick.png",
     "description": "Bold red lipstick for glamorous looks.",
     "inStock": false,
     "stock": 0
@@ -688,7 +688,7 @@ export const products = [
     "price": 799,
     "rating": 4.6,
     "badge": "New",
-    "image": "public/Berry Lipstick.png",
+    "image": "/products/Berry Lipstick.png",
     "description": "Rich berry shade for statement makeup.",
     "inStock": true,
     "stock": 15
@@ -700,7 +700,7 @@ export const products = [
     "price": 749,
     "rating": 4.7,
     "badge": "Trending",
-    "image": "public/Brown Nude Lipstick.jpg",
+    "image": "/products/Brown Nude Lipstick.jpg",
     "description": "Warm brown nude shade for everyday wear.",
     "inStock": true,
     "stock": 15
@@ -712,7 +712,7 @@ export const products = [
     "price": 749,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Peach Lipstick.png",
+    "image": "/products/Peach Lipstick.png",
     "description": "Fresh peach shade for soft makeup looks.",
     "inStock": true,
     "stock": 15
@@ -724,7 +724,7 @@ export const products = [
     "price": 849,
     "rating": 4.8,
     "badge": "Best Seller",
-    "image": "public/Liquid Matte Lipstick.jpg",
+    "image": "/products/Liquid Matte Lipstick.jpg",
     "description": "Long-lasting liquid lipstick with a matte finish.",
     "inStock": true,
     "stock": 15
@@ -736,7 +736,7 @@ export const products = [
     "price": 899,
     "rating": 4.7,
     "badge": "Popular",
-    "image": "public/Long Lasting Lipstick.png",
+    "image": "/products/Long Lasting Lipstick.png",
     "description": "Smooth lipstick designed for comfortable long wear.",
     "oldPrice": 999,
     "inStock": true,
@@ -749,7 +749,7 @@ export const products = [
     "price": 549,
     "rating": 4.5,
     "badge": "Popular",
-    "image": "public/Clear Lip Gloss.png",
+    "image": "/products/Clear Lip Gloss.png",
     "description": "High-shine clear gloss for everyday use.",
     "inStock": true,
     "stock": 15
@@ -761,7 +761,7 @@ export const products = [
     "price": 649,
     "rating": 4.7,
     "badge": "Trending",
-    "image": "public/Shimmer Lip Gloss.jpg",
+    "image": "/products/Shimmer Lip Gloss.jpg",
     "description": "Sparkling gloss for a luminous lip look.",
     "inStock": true,
     "stock": 15
@@ -773,7 +773,7 @@ export const products = [
     "price": 649,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Water Lip Tint.jpg",
+    "image": "/products/Water Lip Tint.jpg",
     "description": "Fresh water-based lip tint with buildable color.",
     "inStock": true,
     "stock": 15
@@ -785,7 +785,7 @@ export const products = [
     "price": 449,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Nude Lip Liner.png",
+    "image": "/products/Nude Lip Liner.png",
     "description": "Natural nude liner for effortless lip definition.",
     "inStock": true,
     "stock": 15
@@ -797,7 +797,7 @@ export const products = [
     "price": 449,
     "rating": 4.7,
     "badge": "Trending",
-    "image": "public/Brown Lip Liner.jpg",
+    "image": "/products/Brown Lip Liner.jpg",
     "description": "Warm brown liner for defined lips.",
     "oldPrice": 599,
     "inStock": true,
@@ -810,7 +810,7 @@ export const products = [
     "price": 449,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Red Lip Liner.png",
+    "image": "/products/Red Lip Liner.png",
     "description": "Classic red liner for bold lip looks.",
     "inStock": true,
     "stock": 15
@@ -822,7 +822,7 @@ export const products = [
     "price": 699,
     "rating": 4.5,
     "badge": "New",
-    "image": "public/Lip Plumper.png",
+    "image": "/products/Lip Plumper.png",
     "description": "Glossy lip product for a fuller-looking appearance.",
     "inStock": false,
     "stock": 0
@@ -834,7 +834,7 @@ export const products = [
     "price": 1299,
     "rating": 4.8,
     "badge": "Best Seller",
-    "image": "public/Liquid Foundation.jpg",
+    "image": "/products/Liquid Foundation.jpg",
     "description": "Buildable foundation with a smooth natural finish.",
     "inStock": true,
     "stock": 15
@@ -846,7 +846,7 @@ export const products = [
     "price": 1499,
     "rating": 4.7,
     "badge": "Premium",
-    "image": "public/Full Coverage Foundation.png",
+    "image": "/products/Full Coverage Foundation.png",
     "description": "Full coverage foundation for a flawless-looking base.",
     "inStock": true,
     "stock": 15
@@ -858,7 +858,7 @@ export const products = [
     "price": 1199,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Lightweight Foundation.jpg",
+    "image": "/products/Lightweight Foundation.jpg",
     "description": "Lightweight foundation for everyday makeup.",
     "inStock": true,
     "stock": 15
@@ -870,7 +870,7 @@ export const products = [
     "price": 1299,
     "rating": 4.7,
     "badge": "Trending",
-    "image": "public/Matte Foundation.jpg",
+    "image": "/products/Matte Foundation.jpg",
     "description": "Long-wearing foundation with a soft matte finish.",
     "inStock": true,
     "stock": 15
@@ -882,7 +882,7 @@ export const products = [
     "price": 1399,
     "rating": 4.8,
     "badge": "Best Seller",
-    "image": "public/Dewy Foundation.jpg",
+    "image": "/products/Dewy Foundation.jpg",
     "description": "Radiant foundation for a fresh dewy finish.",
     "oldPrice": 1699,
     "inStock": true,
@@ -895,7 +895,7 @@ export const products = [
     "price": 899,
     "rating": 4.7,
     "badge": "Popular",
-    "image": "public/BB Cream.png",
+    "image": "/products/BB Cream.png",
     "description": "Lightweight coverage for natural everyday makeup.",
     "inStock": true,
     "stock": 15
@@ -907,7 +907,7 @@ export const products = [
     "price": 949,
     "rating": 4.6,
     "badge": "New",
-    "image": "public/CC Cream.jpg",
+    "image": "/products/CC Cream.jpg",
     "description": "Light coverage with a smooth natural finish.",
     "inStock": true,
     "stock": 15
@@ -919,7 +919,7 @@ export const products = [
     "price": 799,
     "rating": 4.7,
     "badge": "Best Seller",
-    "image": "public/Concealer.jpg",
+    "image": "/products/Concealer.jpg",
     "description": "Buildable concealer for a smooth-looking complexion.",
     "inStock": true,
     "stock": 15
@@ -931,7 +931,7 @@ export const products = [
     "price": 899,
     "rating": 4.8,
     "badge": "Trending",
-    "image": "public/Full Coverage Concealer.png",
+    "image": "/products/Full Coverage Concealer.png",
     "description": "High coverage concealer with a comfortable finish.",
     "inStock": true,
     "stock": 15
@@ -943,7 +943,7 @@ export const products = [
     "price": 849,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Under Eye Concealer.png",
+    "image": "/products/Under Eye Concealer.png",
     "description": "Lightweight concealer for a refreshed-looking eye area.",
     "inStock": true,
     "stock": 15
@@ -955,7 +955,7 @@ export const products = [
     "price": 899,
     "rating": 4.7,
     "badge": "Best Seller",
-    "image": "public/Loose Setting Powder.png",
+    "image": "/products/Loose Setting Powder.png",
     "description": "Fine setting powder for a smooth makeup finish.",
     "inStock": true,
     "stock": 15
@@ -967,7 +967,7 @@ export const products = [
     "price": 749,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Compact Powder.jpg",
+    "image": "/products/Compact Powder.jpg",
     "description": "Portable powder for easy everyday touch-ups.",
     "oldPrice": 799,
     "inStock": true,
@@ -980,7 +980,7 @@ export const products = [
     "price": 849,
     "rating": 4.8,
     "badge": "Trending",
-    "image": "public/Translucent Powder.jpg",
+    "image": "/products/Translucent Powder.jpg",
     "description": "Lightweight translucent powder for setting makeup.",
     "inStock": true,
     "stock": 15
@@ -992,7 +992,7 @@ export const products = [
     "price": 799,
     "rating": 4.6,
     "badge": "New",
-    "image": "public/Pressed Powder.png",
+    "image": "/products/Pressed Powder.png",
     "description": "Smooth pressed powder for a polished finish.",
     "inStock": true,
     "stock": 15
@@ -1005,7 +1005,7 @@ export const products = [
     "price": 999,
     "rating": 4.7,
     "badge": "Best Seller",
-    "image": "public/Makeup Setting Spray.jfif",
+    "image": "/products/Makeup Setting Spray.jfif",
     "description": "Setting spray designed to help makeup look fresh.",
     "inStock": true,
     "stock": 15
@@ -1018,7 +1018,7 @@ export const products = [
     "price": 999,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Matte Setting Spray.png",
+    "image": "/products/Matte Setting Spray.png",
     "description": "Setting spray with a soft matte finish.",
     "inStock": true,
     "stock": 15
@@ -1031,7 +1031,7 @@ export const products = [
     "price": 1099,
     "rating": 4.8,
     "badge": "Trending",
-    "image": "public/Dewy Setting Spray.png",
+    "image": "/products/Dewy Setting Spray.png",
     "description": "Refreshing spray for a luminous makeup finish.",
     "inStock": true,
     "stock": 15
@@ -1043,7 +1043,7 @@ export const products = [
     "price": 699,
     "rating": 4.7,
     "badge": "Best Seller",
-    "image": "public/Cream Blush.jpg",
+    "image": "/products/Cream Blush.jpg",
     "description": "Cream blush for soft and buildable color.",
     "inStock": true,
     "stock": 15
@@ -1055,7 +1055,7 @@ export const products = [
     "price": 749,
     "rating": 4.8,
     "badge": "Popular",
-    "image": "public/Liquid Blush.jpg",
+    "image": "/products/Liquid Blush.jpg",
     "description": "Blendable liquid blush for a natural flush.",
     "inStock": true,
     "stock": 15
@@ -1067,7 +1067,7 @@ export const products = [
     "price": 699,
     "rating": 4.6,
     "badge": "New",
-    "image": "public/Pink Blush.png",
+    "image": "/products/Pink Blush.png",
     "description": "Fresh peach blush for soft everyday makeup.",
     "inStock": true,
     "stock": 15
@@ -1079,7 +1079,7 @@ export const products = [
     "price": 699,
     "rating": 4.7,
     "badge": "Trending",
-    "image": "public/Pink Blush.png",
+    "image": "/products/Pink Blush.png",
     "description": "Soft pink blush for a natural-looking flush.",
     "inStock": true,
     "stock": 15
@@ -1091,7 +1091,7 @@ export const products = [
     "price": 1299,
     "rating": 4.8,
     "badge": "Best Seller",
-    "image": "public/Contour Palette.png",
+    "image": "/products/Contour Palette.png",
     "description": "Face contour palette with blendable shades.",
     "inStock": true,
     "stock": 15
@@ -1103,7 +1103,7 @@ export const products = [
     "price": 1199,
     "rating": 4.7,
     "badge": "Popular",
-    "image": "public/Bronzer Palette.png",
+    "image": "/products/Bronzer Palette.png",
     "description": "Warm bronzing shades for a sun-kissed look.",
     "inStock": true,
     "stock": 15
@@ -1115,7 +1115,7 @@ export const products = [
     "price": 1199,
     "rating": 4.8,
     "badge": "Trending",
-    "image": "public/Highlighter Palette.png",
+    "image": "/products/Highlighter Palette.png",
     "description": "Glow-enhancing shades for luminous makeup.",
     "inStock": true,
     "stock": 15
@@ -1127,7 +1127,7 @@ export const products = [
     "price": 799,
     "rating": 4.7,
     "badge": "Popular",
-    "image": "public/Champagne Highlighter.png",
+    "image": "/products/Champagne Highlighter.png",
     "description": "Soft champagne glow for a radiant finish.",
     "inStock": true,
     "stock": 15
@@ -1139,7 +1139,7 @@ export const products = [
     "price": 1499,
     "rating": 4.8,
     "badge": "Best Seller",
-    "image": "public/Eyeshadow Palette.jpg",
+    "image": "/products/Eyeshadow Palette.jpg",
     "description": "Versatile eyeshadow palette for everyday looks.",
     "inStock": true,
     "stock": 15
@@ -1151,7 +1151,7 @@ export const products = [
     "price": 1399,
     "rating": 4.7,
     "badge": "Trending",
-    "image": "public/Nude Eyeshadow Palette.jpg",
+    "image": "/products/Nude Eyeshadow Palette.jpg",
     "description": "Neutral shades for effortless eye makeup.",
     "inStock": true,
     "stock": 15
@@ -1163,7 +1163,7 @@ export const products = [
     "price": 1499,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Smokey Eyeshadow Palette.png",
+    "image": "/products/Smokey Eyeshadow Palette.png",
     "description": "Rich shades for dramatic smokey eye looks.",
     "inStock": true,
     "stock": 15
@@ -1175,7 +1175,7 @@ export const products = [
     "price": 799,
     "rating": 4.8,
     "badge": "Best Seller",
-    "image": "public/Waterproof Mascara.jpg",
+    "image": "/products/Waterproof Mascara.jpg",
     "description": "Water-resistant mascara for defined-looking lashes.",
     "inStock": true,
     "stock": 15
@@ -1187,7 +1187,7 @@ export const products = [
     "price": 599,
     "rating": 4.7,
     "badge": "Popular",
-    "image": "public/Liquid Eyeliner.jpg",
+    "image": "/products/Liquid Eyeliner.jpg",
     "description": "Precise liquid eyeliner for sharp eye looks.",
     "inStock": true,
     "stock": 15
@@ -1251,7 +1251,7 @@ export const products = [
     "price": 699,
     "rating": 4.5,
     "badge": "Sale",
-    "image": "public/Nourishing Hair Oil.png",
+    "image": "/products/Nourishing Hair Oil.png",
     "description": "Nourishing hair oil for a smooth healthy-looking finish.",
     "inStock": true,
     "stock": 15
@@ -1264,7 +1264,7 @@ export const products = [
     "oldPrice": 1199,
     "rating": 4.7,
     "badge": "Best Seller",
-    "image": "public/Argan Hair Oil.jpeg",
+    "image": "/products/Argan Hair Oil.jpeg",
     "description": "Lightweight argan oil for soft and shiny-looking hair.",
     "inStock": true,
     "stock": 15
@@ -1276,7 +1276,7 @@ export const products = [
     "price": 599,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Coconut Hair Oil.jpg",
+    "image": "/products/Coconut Hair Oil.jpg",
     "description": "Nourishing coconut oil for everyday hair care.",
     "inStock": true,
     "stock": 15
@@ -1288,7 +1288,7 @@ export const products = [
     "price": 749,
     "rating": 4.8,
     "badge": "Trending",
-    "image": "public/Rosemary Hair Oil.jpg",
+    "image": "/products/Rosemary Hair Oil.jpg",
     "description": "Refreshing rosemary oil for a healthy-looking scalp.",
     "inStock": true,
     "stock": 15
@@ -1300,7 +1300,7 @@ export const products = [
     "price": 699,
     "rating": 4.5,
     "badge": "Popular",
-    "image": "public/Onion Hair Oil.jpg",
+    "image": "/products/Onion Hair Oil.jpg",
     "description": "Nourishing hair oil for regular scalp care.",
     "inStock": true,
     "stock": 15
@@ -1312,7 +1312,7 @@ export const products = [
     "price": 649,
     "rating": 4.6,
     "badge": "New",
-    "image": "public/Castor Hair Oil.jpg",
+    "image": "/products/Castor Hair Oil.jpg",
     "description": "Rich castor oil for nourished-looking hair.",
     "inStock": true,
     "stock": 15
@@ -1324,7 +1324,7 @@ export const products = [
     "price": 799,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Anti Hair Fall Oil.jpeg",
+    "image": "/products/Anti Hair Fall Oil.jpeg",
     "description": "Nourishing scalp oil for everyday hair care.",
     "inStock": true,
     "stock": 15
@@ -1336,7 +1336,7 @@ export const products = [
     "price": 849,
     "rating": 4.7,
     "badge": "Best Seller",
-    "image": "public/Hair Growth Oil.png",
+    "image": "/products/Hair Growth Oil.png",
     "description": "Scalp care oil designed for stronger-looking hair.",
     "oldPrice": 1399,
     "inStock": true,
@@ -1349,7 +1349,7 @@ export const products = [
     "price": 899,
     "rating": 4.8,
     "badge": "Trending",
-    "image": "public/Lightweight Hair Serum.jpg",
+    "image": "/products/Lightweight Hair Serum.jpg",
     "description": "Light serum for smooth and shiny-looking hair.",
     "inStock": true,
     "stock": 15
@@ -1361,7 +1361,7 @@ export const products = [
     "price": 849,
     "rating": 4.7,
     "badge": "Popular",
-    "image": "public/Frizz Control Hair Serum.jpeg",
+    "image": "/products/Frizz Control Hair Serum.jpeg",
     "description": "Serum designed to smooth frizzy-looking hair.",
     "inStock": false,
     "stock": 0
@@ -1373,7 +1373,7 @@ export const products = [
     "price": 899,
     "rating": 4.8,
     "badge": "Best Seller",
-    "image": "public/Argan Hair Oil.jpeg",
+    "image": "/products/Argan Hair Oil.jpeg",
     "description": "Argan serum for soft and glossy-looking hair.",
     "inStock": true,
     "stock": 15
@@ -1385,7 +1385,7 @@ export const products = [
     "price": 999,
     "rating": 4.7,
     "badge": "Premium",
-    "image": "public/Keratin Hair Serum.png",
+    "image": "/products/Keratin Hair Serum.png",
     "description": "Smoothing serum for polished-looking hair.",
     "inStock": true,
     "stock": 15
@@ -1397,7 +1397,7 @@ export const products = [
     "price": 899,
     "rating": 4.6,
     "badge": "New",
-    "image": "public/Heat Protection Serum.jfif",
+    "image": "/products/Heat Protection Serum.jfif",
     "description": "Hair serum designed for heat styling routines.",
     "inStock": true,
     "stock": 15
@@ -1409,7 +1409,7 @@ export const products = [
     "price": 649,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Daily Shampoo.jfif",
+    "image": "/products/Daily Shampoo.jfif",
     "description": "Gentle shampoo for everyday cleansing.",
     "inStock": true,
     "stock": 15
@@ -1422,7 +1422,7 @@ export const products = [
     "oldPrice": 1199,
     "rating": 4.7,
     "badge": "Best Seller",
-    "image": "public/Anti Dandruff Shampoo.jpg",
+    "image": "/products/Anti Dandruff Shampoo.jpg",
     "description": "Refreshing shampoo for regular scalp cleansing.",
     "inStock": true,
     "stock": 15
@@ -1434,7 +1434,7 @@ export const products = [
     "price": 749,
     "rating": 4.6,
     "badge": "Trending",
-    "image": "public/Hair Fall Control Shampoo.png",
+    "image": "/products/Hair Fall Control Shampoo.png",
     "description": "Daily shampoo for healthy-looking hair.",
     "inStock": true,
     "stock": 15
@@ -1446,7 +1446,7 @@ export const products = [
     "price": 799,
     "rating": 4.8,
     "badge": "Popular",
-    "image": "public/Keratin Shampoo.jpg",
+    "image": "/products/Keratin Shampoo.jpg",
     "description": "Smoothing shampoo for soft-looking hair.",
     "inStock": true,
     "stock": 15
@@ -1458,7 +1458,7 @@ export const products = [
     "price": 749,
     "rating": 4.7,
     "badge": "Best Seller",
-    "image": "public/Argan Oil Shampoo.jpg",
+    "image": "/products/Argan Oil Shampoo.jpg",
     "description": "Nourishing shampoo with a smooth finish.",
     "inStock": true,
     "stock": 15
@@ -1470,7 +1470,7 @@ export const products = [
     "price": 649,
     "rating": 4.5,
     "badge": "Popular",
-    "image": "public/Aloe Vera Shampoo.jpeg",
+    "image": "/products/Aloe Vera Shampoo.jpeg",
     "description": "Refreshing aloe shampoo for everyday hair care.",
     "inStock": true,
     "stock": 15
@@ -1483,7 +1483,7 @@ export const products = [
     "oldPrice": 999,
     "rating": 4.6,
     "badge": "New",
-    "image": "public/Coconut Shampoo.jpg",
+    "image": "/products/Coconut Shampoo.jpg",
     "description": "Moisturizing shampoo for soft-looking hair.",
     "inStock": true,
     "stock": 15
@@ -1495,7 +1495,7 @@ export const products = [
     "price": 699,
     "rating": 4.5,
     "badge": "Trending",
-    "image": "public/Onion Hair Oil.jpg",
+    "image": "/products/Onion Hair Oil.jpg",
     "description": "Nourishing shampoo for regular hair care.",
     "inStock": true,
     "stock": 15
@@ -1507,7 +1507,7 @@ export const products = [
     "price": 599,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Herbal Shampoo.png",
+    "image": "/products/Herbal Shampoo.png",
     "description": "Gentle herbal shampoo for daily cleansing.",
     "inStock": true,
     "stock": 15
@@ -1519,7 +1519,7 @@ export const products = [
     "price": 749,
     "rating": 4.7,
     "badge": "Best Seller",
-    "image": "public/Color Protect Shampoo.jpg",
+    "image": "/products/Color Protect Shampoo.jpg",
     "description": "Gentle shampoo designed for color-treated hair.",
     "inStock": true,
     "stock": 15
@@ -1531,7 +1531,7 @@ export const products = [
     "price": 699,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Dry Hair Shampoo.jpeg",
+    "image": "/products/Dry Hair Shampoo.jpeg",
     "description": "Moisturizing shampoo for dry-feeling hair.",
     "inStock": true,
     "stock": 15
@@ -1543,7 +1543,7 @@ export const products = [
     "price": 749,
     "rating": 4.7,
     "badge": "Trending",
-    "image": "public/Volumizing Shampoo.jpg",
+    "image": "/products/Volumizing Shampoo.jpg",
     "description": "Lightweight shampoo for fuller-looking hair.",
     "inStock": true,
     "stock": 15
@@ -1555,7 +1555,7 @@ export const products = [
     "price": 649,
     "rating": 4.6,
     "badge": "Popular",
-    "image": "public/Daily Hair Conditioner.jfif",
+    "image": "/products/Daily Hair Conditioner.jfif",
     "description": "Daily conditioner for soft and manageable hair.",
     "inStock": true,
     "stock": 15
@@ -1567,7 +1567,7 @@ export const products = [
     "price": 799,
     "rating": 4.8,
     "badge": "Best Seller",
-    "image": "public/Deep Repair Conditioner.jpg",
+    "image": "/products/Deep Repair Conditioner.jpg",
     "description": "Rich conditioner for smoother-looking hair.",
     "inStock": true,
     "stock": 15
@@ -1579,7 +1579,7 @@ export const products = [
     "price": 799,
     "rating": 4.7,
     "badge": "Trending",
-    "image": "public/Keratin Conditioner.png",
+    "image": "/products/Keratin Conditioner.png",
     "description": "Smoothing conditioner for soft-looking hair.",
     "oldPrice": 1299,
     "inStock": true,
@@ -1592,7 +1592,7 @@ export const products = [
     "price": 749,
     "rating": 4.7,
     "badge": "Popular",
-    "image": "public/Daily Hair Conditioner.jfif",
+    "image": "/products/Daily Hair Conditioner.jfif",
     "description": "Nourishing conditioner with a silky finish.",
     "inStock": true,
     "stock": 15
@@ -1604,7 +1604,7 @@ export const products = [
     "price": 799,
     "rating": 4.6,
     "badge": "New",
-    "image": "public/Deep Repair Conditioner.jpg",
+    "image": "/products/Deep Repair Conditioner.jpg",
     "description": "Conditioner for smooth and manageable-looking hair.",
     "inStock": true,
     "stock": 15

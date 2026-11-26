@@ -2,7 +2,7 @@ const testEndpoints = async () => {
   const BASE_URL = "http://localhost:5000/api";
 
   console.log("==========================================");
-  console.log("🧪 TESTING GEETS BEAUTY WORLD BACKEND APIS");
+  console.log("🧪 TESTING PHEWAGLOW BACKEND APIS");
   console.log("==========================================");
 
   // 1. Health Check

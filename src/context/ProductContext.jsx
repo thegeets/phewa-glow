@@ -1,9 +1,10 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { products as defaultProducts } from "../data/products";
 import apiRequest from "../api/apiClient";
+import { normalizeProductImage } from "../utils/imageHelper";
 
 const ProductContext = createContext(null);
-const STORAGE_KEY = "geets-products-v5";
+const STORAGE_KEY = "phewa-products-v1";
 
 export function ProductProvider({ children }) {
   const [products, setProducts] = useState(() => {
@@ -12,6 +13,7 @@ export function ProductProvider({ children }) {
       localStorage.removeItem("geets-products-v2");
       localStorage.removeItem("geets-products-v3");
       localStorage.removeItem("geets-products-v4");
+      localStorage.removeItem("geets-products-v5");
 
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
@@ -24,12 +26,18 @@ export function ProductProvider({ children }) {
               return {
                 ...def,
                 ...p,
-                image: def.image,
-                hoverImage: def.hoverImage || "",
+                image: normalizeProductImage(p.image || def.image),
+                hoverImage: p.hoverImage
+                  ? normalizeProductImage(p.hoverImage)
+                  : (def.hoverImage ? normalizeProductImage(def.hoverImage) : ""),
                 category: def.category,
               };
             }
-            return p;
+            return {
+              ...p,
+              image: normalizeProductImage(p.image),
+              hoverImage: p.hoverImage ? normalizeProductImage(p.hoverImage) : "",
+            };
           });
         }
       }
@@ -39,6 +47,8 @@ export function ProductProvider({ children }) {
 
     return defaultProducts.map((p) => ({
       ...p,
+      image: normalizeProductImage(p.image),
+      hoverImage: p.hoverImage ? normalizeProductImage(p.hoverImage) : "",
       stock: p.stock !== undefined ? p.stock : (p.inStock === false ? 0 : 15),
       inStock: p.inStock !== undefined ? p.inStock : (p.stock === 0 ? false : true),
       soldCount: p.soldCount ?? Math.floor(Math.random() * 80) + 10,
@@ -53,7 +63,12 @@ export function ProductProvider({ children }) {
     try {
       const res = await apiRequest("/products");
       if (res.success && Array.isArray(res.products) && res.products.length > 0) {
-        setProducts(res.products);
+        const normalized = res.products.map((p) => ({
+          ...p,
+          image: normalizeProductImage(p.image),
+          hoverImage: p.hoverImage ? normalizeProductImage(p.hoverImage) : "",
+        }));
+        setProducts(normalized);
       }
     } catch (err) {
       console.warn("Backend products fetch failed, using local catalog fallback.", err);
@@ -80,10 +95,13 @@ export function ProductProvider({ children }) {
     try {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem("geets-products");
-    } catch (e) {}
+      localStorage.removeItem("geets-products-v5");
+    } catch (e) { }
     setProducts(
       defaultProducts.map((p) => ({
         ...p,
+        image: normalizeProductImage(p.image),
+        hoverImage: p.hoverImage ? normalizeProductImage(p.hoverImage) : "",
         stock: p.stock !== undefined ? p.stock : (p.inStock === false ? 0 : 15),
         inStock: p.inStock !== undefined ? p.inStock : (p.stock === 0 ? false : true),
         soldCount: p.soldCount ?? Math.floor(Math.random() * 80) + 10,
@@ -103,7 +121,8 @@ export function ProductProvider({ children }) {
       oldPrice: newProductData.oldPrice ? Number(newProductData.oldPrice) : null,
       rating: Number(newProductData.rating) || 4.8,
       badge: newProductData.badge || "New",
-      image: newProductData.image || "/Hydrating Glow Serum.png",
+      image: normalizeProductImage(newProductData.image || "/products/Hydrating Glow Serum.png"),
+      hoverImage: newProductData.hoverImage ? normalizeProductImage(newProductData.hoverImage) : "",
       description: newProductData.description || "Premium beauty formulation for radiant, healthy glow.",
       stock: Number(newProductData.stock) || 20,
       inStock: Number(newProductData.stock) > 0,
@@ -121,8 +140,13 @@ export function ProductProvider({ children }) {
         body: JSON.stringify(newProduct),
       });
       if (res.success && res.product) {
-        setProducts((prev) => prev.map((p) => (p.id === newProduct.id ? res.product : p)));
-        return res.product;
+        const sanitized = {
+          ...res.product,
+          image: normalizeProductImage(res.product.image),
+          hoverImage: res.product.hoverImage ? normalizeProductImage(res.product.hoverImage) : "",
+        };
+        setProducts((prev) => prev.map((p) => (p.id === newProduct.id ? sanitized : p)));
+        return sanitized;
       }
     } catch (e) {
       console.warn("Could not sync added product to backend:", e);
@@ -133,17 +157,25 @@ export function ProductProvider({ children }) {
 
   // Update Product
   const updateProduct = async (id, updatedFields) => {
+    const sanitizedFields = { ...updatedFields };
+    if (sanitizedFields.image !== undefined) {
+      sanitizedFields.image = normalizeProductImage(sanitizedFields.image);
+    }
+    if (sanitizedFields.hoverImage !== undefined) {
+      sanitizedFields.hoverImage = sanitizedFields.hoverImage ? normalizeProductImage(sanitizedFields.hoverImage) : "";
+    }
+
     setProducts((prev) =>
       prev.map((p) => {
         if (p.id === id || String(p.id) === String(id)) {
-          const updatedStock = updatedFields.stock !== undefined ? Number(updatedFields.stock) : p.stock;
+          const updatedStock = sanitizedFields.stock !== undefined ? Number(sanitizedFields.stock) : p.stock;
           return {
             ...p,
-            ...updatedFields,
+            ...sanitizedFields,
             stock: updatedStock,
             inStock: updatedStock > 0,
-            price: updatedFields.price !== undefined ? Number(updatedFields.price) : p.price,
-            oldPrice: updatedFields.oldPrice !== undefined ? (updatedFields.oldPrice ? Number(updatedFields.oldPrice) : null) : p.oldPrice,
+            price: sanitizedFields.price !== undefined ? Number(sanitizedFields.price) : p.price,
+            oldPrice: sanitizedFields.oldPrice !== undefined ? (sanitizedFields.oldPrice ? Number(sanitizedFields.oldPrice) : null) : p.oldPrice,
           };
         }
         return p;
@@ -155,7 +187,7 @@ export function ProductProvider({ children }) {
       await apiRequest(`/products/${id}`, {
         method: "PUT",
         useAdminToken: true,
-        body: JSON.stringify(updatedFields),
+        body: JSON.stringify(sanitizedFields),
       });
     } catch (e) {
       console.warn(`Could not sync updated product ${id} to backend:`, e);

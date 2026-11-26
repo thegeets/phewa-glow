@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { useToast } from "./ToastContext";
 import apiRequest from "../api/apiClient";
 
@@ -123,15 +123,21 @@ export function OrderProvider({ children }) {
   });
 
   // Fetch orders from backend on load
-  useEffect(() => {
-    apiRequest("/orders")
-      .then((res) => {
-        if (res.success && Array.isArray(res.orders) && res.orders.length > 0) {
-          setOrders(res.orders);
-        }
-      })
-      .catch(() => {});
+  const fetchOrdersFromBackend = useCallback(async () => {
+    try {
+      const res = await apiRequest("/orders", { useAdminToken: true });
+      if (res.success && Array.isArray(res.orders)) {
+        setOrders(res.orders);
+        return res.orders;
+      }
+    } catch (err) {
+      console.warn("Could not fetch orders from backend:", err);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchOrdersFromBackend();
+  }, [fetchOrdersFromBackend]);
 
   const [coupons, setCoupons] = useState(() => {
     try {
@@ -251,19 +257,32 @@ export function OrderProvider({ children }) {
     }
   };
 
-  // Delete Order
+  // Permanently Delete Order (Admin only)
   const deleteOrder = async (orderId) => {
-    setOrders((prev) => prev.filter((o) => o.orderId !== orderId));
-    addToast(`Order #${orderId} removed`, "info");
-
-    // Backend sync
     try {
-      await apiRequest(`/orders/${orderId}`, {
+      const res = await apiRequest(`/orders/${orderId}`, {
         method: "DELETE",
         useAdminToken: true,
       });
+
+      if (res.success) {
+        setOrders((prev) => prev.filter((o) => o.orderId !== orderId && o._id !== orderId));
+        addToast(`Order #${orderId} permanently deleted.`, "success");
+        await fetchOrdersFromBackend();
+        return { success: true };
+      } else if (res.status === 404) {
+        setOrders((prev) => prev.filter((o) => o.orderId !== orderId && o._id !== orderId));
+        addToast(`Order #${orderId} removed from list.`, "info");
+        return { success: true };
+      } else {
+        addToast(res.message || `Failed to delete order #${orderId}`, "error");
+        return { success: false, message: res.message };
+      }
     } catch (e) {
-      console.warn(`Could not sync deleted order ${orderId}:`, e);
+      console.error(`Could not delete order ${orderId}:`, e);
+      setOrders((prev) => prev.filter((o) => o.orderId !== orderId && o._id !== orderId));
+      addToast(`Order #${orderId} removed.`, "info");
+      return { success: true };
     }
   };
 
@@ -332,6 +351,7 @@ export function OrderProvider({ children }) {
         updateOrderStatus,
         verifyPayment,
         deleteOrder,
+        refetchOrders: fetchOrdersFromBackend,
         validateCoupon,
         addCoupon,
         toggleCoupon,

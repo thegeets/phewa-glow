@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, X, ArrowRight } from "lucide-react";
 import { useProducts } from "../context/ProductContext";
+import { normalizeProductImage } from "../utils/imageHelper";
 
 export default function SearchModal({ isOpen, onClose }) {
   const { products } = useProducts();
@@ -345,10 +346,7 @@ export default function SearchModal({ isOpen, onClose }) {
               }}
             >
               {filteredResults.map((p) => {
-                const imgPath = p.image
-                  ? "/" +
-                    p.image.replace(/^public\//, "").replace(/^\//, "")
-                  : "/Hydrating Glow Serum.png";
+                const imgPath = normalizeProductImage(p.image);
                 return (
                   <div
                     key={p.id}

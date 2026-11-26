@@ -24,6 +24,7 @@ import { useOrders } from "../context/OrderContext";
 import { useWishlist } from "../context/WishlistContext";
 import { useCart } from "../context/CartContext";
 import { useToast } from "../context/ToastContext";
+import { normalizeProductImage } from "../utils/imageHelper";
 import "./Profile.css";
 
 export default function Profile() {
@@ -321,11 +322,12 @@ export default function Profile() {
                         {order.items?.map((item, idx) => (
                           <div key={idx} className="order-item-row">
                             <img
-                              src={item.image || "/Hydrating Glow Serum.png"}
+                              src={normalizeProductImage(item.image)}
                               alt={item.name}
                               className="order-item-img"
                               onError={(e) => {
-                                e.target.src = "/Hydrating Glow Serum.png";
+                                e.target.onerror = null;
+                                e.target.src = "/phewa-glow-logo.svg";
                               }}
                             />
                             <div className="order-item-details">
@@ -385,11 +387,12 @@ export default function Profile() {
                   {wishlist.map((product) => (
                     <div key={product.id} className="wishlist-item-card">
                       <img
-                        src={product.image || "/Hydrating Glow Serum.png"}
+                        src={normalizeProductImage(product.image)}
                         alt={product.name}
                         className="wishlist-img"
                         onError={(e) => {
-                          e.target.src = "/Hydrating Glow Serum.png";
+                          e.target.onerror = null;
+                          e.target.src = "/phewa-glow-logo.svg";
                         }}
                       />
                       <div className="wishlist-info">

@@ -126,8 +126,8 @@ const seedData = async () => {
           price: 1299,
           rating: 4.8,
           badge: "Best Seller",
-          image: "/Hydrating Glow Serum.png",
-          hoverImage: "/Hydrating Glow Serum.1.png",
+          image: "/products/Hydrating Glow Serum.png",
+          hoverImage: "/products/Hydrating Glow Serum.1.png",
           description: "A lightweight serum for hydrated and radiant-looking skin.",
           inStock: true,
           stock: 15,
@@ -141,8 +141,8 @@ const seedData = async () => {
           oldPrice: 1499,
           rating: 4.7,
           badge: "Popular",
-          image: "/vitamin c brightening serum.png",
-          hoverImage: "/Vitamin C Brightening Serum22.png",
+          image: "/products/vitamin c brightening serum.png",
+          hoverImage: "/products/Vitamin C Brightening Serum22.png",
           description: "Brightening serum for a fresh and glowing complexion.",
           inStock: true,
           stock: 15,
@@ -155,8 +155,8 @@ const seedData = async () => {
           price: 1099,
           rating: 4.9,
           badge: "Trending",
-          image: "/Hyaluronic Acid Serum.jpeg",
-          hoverImage: "/Hyaluronic Acid Serum.1.png",
+          image: "/products/Hyaluronic Acid Serum.jpeg",
+          hoverImage: "/products/Hyaluronic Acid Serum.1.png",
           description: "Deeply hydrating serum for soft and plump-looking skin.",
           inStock: true,
           stock: 15,
@@ -169,8 +169,8 @@ const seedData = async () => {
           price: 999,
           rating: 4.8,
           badge: "Best Seller",
-          image: "/Niacinamide Face Serum.png",
-          hoverImage: "/Niacinamide Face Serum1.png",
+          image: "/products/Niacinamide Face Serum.png",
+          hoverImage: "/products/Niacinamide Face Serum1.png",
           description: "Lightweight serum designed for balanced-looking skin.",
           inStock: true,
           stock: 15,
@@ -183,8 +183,8 @@ const seedData = async () => {
           price: 899,
           rating: 4.6,
           badge: "New",
-          image: "/Salicylic Acid Serum.png",
-          hoverImage: "/Salicylic Acid Face Wash2.jpg",
+          image: "/products/Salicylic Acid Serum.png",
+          hoverImage: "/products/Salicylic Acid Face Wash2.jpg",
           description: "Gentle exfoliating serum for clearer-looking skin.",
           inStock: true,
           stock: 15,
@@ -197,8 +197,8 @@ const seedData = async () => {
           price: 1499,
           rating: 4.7,
           badge: "Premium",
-          image: "/Retinol Night Serum.png",
-          hoverImage: "/Retinol Night Serum.1.jpg",
+          image: "/products/Retinol Night Serum.png",
+          hoverImage: "/products/Retinol Night Serum.1.jpg",
           description: "Night serum designed to support smoother-looking skin.",
           inStock: false,
           stock: 0,
@@ -206,18 +206,27 @@ const seedData = async () => {
       ];
     }
 
+    const normalizeImg = (img) => {
+      if (!img) return "/phewa-glow-logo.svg";
+      let clean = String(img).trim();
+      if (clean.startsWith("http://") || clean.startsWith("https://")) return clean;
+      clean = clean.replace(/^\/?public\//i, "").replace(/^\/+/, "");
+      if (clean.toLowerCase().startsWith("products/")) return "/" + clean;
+      return "/products/" + clean;
+    };
+
     const formattedProducts = defaultProducts.map((p, idx) => ({
       id: p.id || idx + 1,
       name: p.name,
       category: p.category || "Skincare",
       subcategory: p.subcategory || "General",
-      brand: p.brand || "Geets Beauty",
+      brand: p.brand || "PhewaGlow",
       price: Number(p.price) || 999,
       oldPrice: p.oldPrice ? Number(p.oldPrice) : null,
       rating: Number(p.rating) || 4.8,
       badge: p.badge || "New",
-      image: p.image || "/Hydrating Glow Serum.png",
-      hoverImage: p.hoverImage || "",
+      image: normalizeImg(p.image || "/products/Hydrating Glow Serum.png"),
+      hoverImage: p.hoverImage ? normalizeImg(p.hoverImage) : "",
       description: p.description || "Premium beauty formulation for radiant, healthy glow.",
       stock: p.stock !== undefined ? Number(p.stock) : (p.inStock === false ? 0 : 15),
       inStock: p.inStock !== undefined ? p.inStock : (p.stock === 0 ? false : true),

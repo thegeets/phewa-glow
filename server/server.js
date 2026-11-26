@@ -27,7 +27,7 @@ app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.get("/", (req, res) => {
   res.status(200).json({
     status: "OK",
-    service: "Geets Beauty World Backend Server",
+    service: "PhewaGlow Backend Server",
     apiDocumentation: {
       health: "/api/health",
       products: "/api/products",
@@ -43,7 +43,7 @@ app.get("/", (req, res) => {
 app.get("/api", (req, res) => {
   res.status(200).json({
     status: "OK",
-    service: "Geets Beauty World REST API",
+    service: "PhewaGlow REST API",
     endpoints: {
       products: "GET /api/products | GET /api/products/:id | POST /api/products | PUT /api/products/:id | DELETE /api/products/:id",
       orders: "GET /api/orders | POST /api/orders | GET /api/orders/:id | PUT /api/orders/:id",
@@ -59,7 +59,7 @@ app.get("/api", (req, res) => {
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     status: "OK",
-    service: "Geets Beauty World API Server",
+    service: "PhewaGlow API Server",
     timestamp: new Date().toISOString(),
   });
 });
@@ -94,7 +94,7 @@ const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`========================================`);
-  console.log(`🚀 Geets Beauty World Server running on: http://0.0.0.0:${PORT}`);
+  console.log(`🚀 PhewaGlow Server running on: http://0.0.0.0:${PORT}`);
   console.log(`📡 Products API: http://localhost:${PORT}/api/products`);
   console.log(`========================================`);
 });

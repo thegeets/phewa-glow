@@ -10,6 +10,7 @@ import { useCart } from "../context/CartContext.jsx";
 import { useWishlist } from "../context/WishlistContext.jsx";
 
 import { useToast } from "../context/ToastContext.jsx";
+import { normalizeProductImage } from "../utils/imageHelper.js";
 
 import "./ProductCard.css";
 
@@ -53,28 +54,13 @@ export default function ProductCard({
   ======================================== */
 
   const formatImg = (img) => {
-    if (!img) {
-      return "/phewa-glow-logo.svg";
-    }
-
-    let clean = String(img).trim();
-
-    if (clean.startsWith("public/")) {
-      clean = "/" + clean.replace(/^public\//, "");
-    } else if (
-      !clean.startsWith("/") &&
-      !clean.startsWith("http")
-    ) {
-      clean = "/" + clean;
-    }
-
-    return clean;
+    return normalizeProductImage(img);
   };
 
   const hasHoverImage = Boolean(
     enableHover &&
-      product?.hoverImage &&
-      String(product.hoverImage).trim() !== ""
+    product?.hoverImage &&
+    String(product.hoverImage).trim() !== ""
   );
 
   /* ========================================
@@ -353,26 +339,21 @@ export default function ProductCard({
   return (
     <div
       ref={cardRef}
-      className={`product-card ${
-        enableHover ? "home-hover-card" : "shop-standard-card"
-      } ${
-        hasHoverImage
+      className={`product-card ${enableHover ? "home-hover-card" : "shop-standard-card"
+        } ${hasHoverImage
           ? "hover-enabled has-hover-image"
           : ""
-      } ${
-        isAdded ? "is-product-added" : ""
-      } ${
-        isMobileActive ? "is-mobile-active" : ""
-      }`}
+        } ${isAdded ? "is-product-added" : ""
+        } ${isMobileActive ? "is-mobile-active" : ""
+        }`}
       tabIndex="0"
     >
       {/* WISHLIST BUTTON */}
 
       <button
         type="button"
-        className={`product-wishlist-btn ${
-          isWishlisted ? "is-active" : ""
-        }`}
+        className={`product-wishlist-btn ${isWishlisted ? "is-active" : ""
+          }`}
         onClick={handleWishlistClick}
         aria-label="Add to Wishlist"
       >
@@ -408,7 +389,7 @@ export default function ProductCard({
               </span>
             ) : (
               product.oldPrice &&
-              Number(product.oldPrice) >
+                Number(product.oldPrice) >
                 Number(product.price) ? (
                 <span className="product-badge discount-tag">
                   -
@@ -477,9 +458,8 @@ export default function ProductCard({
             <div className="product-image-action-bar">
               <button
                 type="button"
-                className={`image-add-to-cart-btn ${
-                  isAdded ? "is-added" : ""
-                }`}
+                className={`image-add-to-cart-btn ${isAdded ? "is-added" : ""
+                  }`}
                 onClick={
                   handleAddToCart
                 }

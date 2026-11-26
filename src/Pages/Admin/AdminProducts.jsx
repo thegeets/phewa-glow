@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useProducts } from "../../context/ProductContext";
 import { useToast } from "../../context/ToastContext";
+import { normalizeProductImage } from "../../utils/imageHelper";
 import "./AdminDashboard.css";
 
 const CATEGORIES = ["All", "Skincare", "Makeup", "Haircare", "Bodycare"];
@@ -35,7 +36,7 @@ export default function AdminProducts() {
     oldPrice: "",
     stock: "15",
     badge: "New",
-    image: "/Hydrating Glow Serum.png",
+    image: "/products/Hydrating Glow Serum.png",
     description: "",
   });
 
@@ -59,7 +60,7 @@ export default function AdminProducts() {
       oldPrice: "",
       stock: "15",
       badge: "New",
-      image: "/Hydrating Glow Serum.png",
+      image: "/products/Hydrating Glow Serum.png",
       description: "Luxury formulation for radiant beauty glow.",
     });
     setModalOpen(true);
@@ -75,7 +76,7 @@ export default function AdminProducts() {
       oldPrice: product.oldPrice || "",
       stock: product.stock !== undefined ? String(product.stock) : "15",
       badge: product.badge || "",
-      image: product.image || "/Hydrating Glow Serum.png",
+      image: normalizeProductImage(product.image || "/products/Hydrating Glow Serum.png"),
       description: product.description || "",
     });
     setModalOpen(true);
@@ -88,6 +89,8 @@ export default function AdminProducts() {
       return;
     }
 
+    const normalizedImg = normalizeProductImage(formData.image);
+
     if (editingProduct) {
       updateProduct(editingProduct.id, {
         name: formData.name,
@@ -97,7 +100,7 @@ export default function AdminProducts() {
         oldPrice: formData.oldPrice ? Number(formData.oldPrice) : null,
         stock: Number(formData.stock),
         badge: formData.badge,
-        image: formData.image,
+        image: normalizedImg,
         description: formData.description,
       });
       addToast(`Product "${formData.name}" updated!`, "success");
@@ -110,7 +113,7 @@ export default function AdminProducts() {
         oldPrice: formData.oldPrice ? Number(formData.oldPrice) : null,
         stock: Number(formData.stock),
         badge: formData.badge,
-        image: formData.image,
+        image: normalizedImg,
         description: formData.description,
       });
       addToast(`New product "${formData.name}" added!`, "success");
@@ -242,8 +245,12 @@ export default function AdminProducts() {
                     <tr key={product.id}>
                       <td style={{ width: "60px" }}>
                         <img
-                          src={product.image || "/Hydrating Glow Serum.png"}
+                          src={normalizeProductImage(product.image)}
                           alt={product.name}
+                          onError={(e) => {
+                            e.target.onerror = null;
+                            e.target.src = "/phewa-glow-logo.svg";
+                          }}
                           style={{
                             width: "44px",
                             height: "44px",
@@ -519,7 +526,7 @@ export default function AdminProducts() {
                   type="text"
                   value={formData.image}
                   onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                  placeholder="/Hydrating Glow Serum.png"
+                  placeholder="/products/Hydrating Glow Serum.png"
                   style={{
                     width: "100%",
                     height: "42px",

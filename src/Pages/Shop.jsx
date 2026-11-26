@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useProducts } from "../context/ProductContext";
 import ProductGrid from "../components/ProductGrid";
+import { normalizeProductImage } from "../utils/imageHelper";
 
 import {
   Search,
@@ -611,18 +612,7 @@ export default function Shop() {
 
               {topRatedProducts.map((p) => {
 
-                const imgPath = p.image
-                  ? "/" +
-                    p.image
-                      .replace(
-                        /^public\//,
-                        ""
-                      )
-                      .replace(
-                        /^\//,
-                        ""
-                      )
-                  : "/phewa-glow-logo.svg";
+                const imgPath = normalizeProductImage(p.image);
 
                 return (
                   <Link

@@ -4,6 +4,7 @@ import { Heart, ShoppingBag, Trash2, ArrowLeft } from "lucide-react";
 import { useWishlist } from "../context/WishlistContext";
 import { useCart } from "../context/CartContext";
 import { useToast } from "../context/ToastContext";
+import { normalizeProductImage } from "../utils/imageHelper";
 
 export default function Wishlist() {
   const { wishlist, removeFromWishlist, clearWishlist } = useWishlist();
@@ -179,7 +180,7 @@ export default function Wishlist() {
 
               <Link to={`/product/${item.id}`}>
                 <img
-                  src={item.image || "/Hydrating Glow Serum.png"}
+                  src={normalizeProductImage(item.image)}
                   alt={item.name}
                   style={{
                     width: "100%",
@@ -188,7 +189,8 @@ export default function Wishlist() {
                     background: "#fdf2f4",
                   }}
                   onError={(e) => {
-                    e.target.src = "/Hydrating Glow Serum.png";
+                    e.target.onerror = null;
+                    e.target.src = "/phewa-glow-logo.svg";
                   }}
                 />
               </Link>

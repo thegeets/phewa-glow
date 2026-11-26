@@ -51,14 +51,14 @@ const run = async () => {
 
     if (!email || !password) {
       console.log("\n========================================================");
-      console.log("👑  GEETS BEAUTY WORLD - SECURE ADMIN ACCOUNT SETUP  👑");
+      console.log("👑  PHEWAGLOW - SECURE ADMIN ACCOUNT SETUP  👑");
       console.log("========================================================");
       console.log("Set up your own custom administrator credentials.\n");
 
       if (!name) name = await askQuestion("Enter Admin Full Name (e.g. Geeta Shrestha): ");
       if (!name) name = "Store Administrator";
 
-      if (!email) email = await askQuestion("Enter Admin Email (e.g. owner@geetsbeauty.com): ");
+      if (!email) email = await askQuestion("Enter Admin Email (e.g. admin@phewaglow.com): ");
       while (!email || !email.includes("@")) {
         console.log("❌ Please enter a valid email address.");
         email = await askQuestion("Enter Admin Email: ");

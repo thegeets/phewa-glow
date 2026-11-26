@@ -24,7 +24,7 @@ const productSchema = new mongoose.Schema(
     },
     brand: {
       type: String,
-      default: "Geets Beauty",
+      default: "PhewaGlow",
       trim: true,
     },
     price: {
