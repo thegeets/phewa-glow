@@ -11,8 +11,11 @@ import {
   Phone,
   Mail,
   User,
+  Trash2,
+  AlertTriangle,
 } from "lucide-react";
 import { useOrders } from "../../context/OrderContext";
+import { useAdminAuth } from "../../context/AdminAuthContext";
 import { useToast } from "../../context/ToastContext";
 import "./AdminDashboard.css";
 
@@ -35,12 +38,15 @@ const ORDER_STATUS_OPTIONS = [
 ];
 
 export default function AdminOrders() {
-  const { orders, updateOrderStatus, verifyPayment } = useOrders();
+  const { orders, updateOrderStatus, verifyPayment, deleteOrder, refetchOrders } = useOrders();
+  const { adminUser } = useAdminAuth();
   const { addToast } = useToast();
 
   const [search, setSearch] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All");
   const [selectedOrder, setSelectedOrder] = useState(null);
+  const [confirmDeleteOrder, setConfirmDeleteOrder] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const filteredOrders = (orders || []).filter((order) => {
     const matchesStatus =
@@ -59,6 +65,35 @@ export default function AdminOrders() {
 
   const handleVerifyQR = (orderId) => {
     verifyPayment(orderId);
+  };
+
+  const handlePermanentDelete = async () => {
+    if (!confirmDeleteOrder) return;
+    if (!adminUser) {
+      addToast("Admin authentication required to delete orders.", "error");
+      return;
+    }
+
+    setIsDeleting(true);
+    try {
+      const orderIdToDelete = confirmDeleteOrder.orderId;
+      const res = await deleteOrder(orderIdToDelete);
+
+      if (res?.success) {
+        if (selectedOrder?.orderId === orderIdToDelete) {
+          setSelectedOrder(null);
+        }
+        setConfirmDeleteOrder(null);
+
+        if (refetchOrders) {
+          await refetchOrders();
+        }
+      }
+    } catch (err) {
+      addToast(`Error deleting order: ${err.message}`, "error");
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   return (
@@ -264,15 +299,28 @@ export default function AdminOrders() {
                       </td>
 
                       <td>
-                        <button
-                          type="button"
-                          className="admin-action-btn"
-                          onClick={() => setSelectedOrder(order)}
-                          title="View Order Details"
-                        >
-                          <Eye size={14} />
-                          <span>View</span>
-                        </button>
+                        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                          <button
+                            type="button"
+                            className="admin-action-btn"
+                            onClick={() => setSelectedOrder(order)}
+                            title="View Order Details"
+                          >
+                            <Eye size={14} />
+                            <span>View</span>
+                          </button>
+                          {adminUser && (
+                            <button
+                              type="button"
+                              className="admin-action-btn danger"
+                              onClick={() => setConfirmDeleteOrder(order)}
+                              title={`Permanently Delete Order #${order.orderId}`}
+                              style={{ padding: "6px 8px" }}
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          )}
+                        </div>
                       </td>
                     </tr>
                   );
@@ -455,14 +503,141 @@ export default function AdminOrders() {
               </div>
             </div>
 
-            <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "24px" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                marginTop: "24px",
+                borderTop: "1px solid #f1f5f9",
+                paddingTop: "16px",
+                gap: "12px",
+              }}
+            >
+              {adminUser ? (
+                <button
+                  type="button"
+                  onClick={() => setConfirmDeleteOrder(selectedOrder)}
+                  className="admin-action-btn danger"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    padding: "9px 18px",
+                    fontSize: "13px",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                  title="Permanently Delete Order"
+                >
+                  <Trash2 size={15} />
+                  <span>Delete Order</span>
+                </button>
+              ) : <div />}
               <button
                 type="button"
                 onClick={() => setSelectedOrder(null)}
                 className="admin-action-btn primary"
-                style={{ padding: "8px 20px" }}
+                style={{ padding: "9px 22px", fontSize: "13px" }}
               >
                 Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* CONFIRM DELETE MODAL */}
+      {confirmDeleteOrder && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(15, 23, 42, 0.65)",
+            backdropFilter: "blur(4px)",
+            zIndex: 1100,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "20px",
+          }}
+        >
+          <div
+            style={{
+              background: "#ffffff",
+              borderRadius: "18px",
+              width: "100%",
+              maxWidth: "460px",
+              padding: "26px",
+              boxShadow: "0 25px 60px rgba(0,0,0,0.25)",
+              border: "1px solid #fee2e2",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "flex-start", gap: "14px", marginBottom: "18px" }}>
+              <div
+                style={{
+                  width: "44px",
+                  height: "44px",
+                  borderRadius: "12px",
+                  background: "#fff1f2",
+                  color: "#e11d48",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                }}
+              >
+                <AlertTriangle size={24} />
+              </div>
+              <div style={{ flex: 1 }}>
+                <h3 style={{ margin: "0 0 6px", fontSize: "17px", fontWeight: 800, color: "#0f172a" }}>
+                  Permanently Delete Order?
+                </h3>
+                <p style={{ margin: 0, fontSize: "13px", color: "#64748b", lineHeight: "1.5" }}>
+                  Are you sure you want to delete order{" "}
+                  <strong style={{ color: "#0f172a" }}>#{confirmDeleteOrder.orderId}</strong>?
+                </p>
+              </div>
+            </div>
+
+            <div
+              style={{
+                background: "#fef2f2",
+                border: "1px solid #fecaca",
+                borderRadius: "10px",
+                padding: "12px 14px",
+                fontSize: "12px",
+                color: "#991b1b",
+                marginBottom: "22px",
+                lineHeight: "1.5",
+              }}
+            >
+              <strong>Warning:</strong> This action is permanent and cannot be undone. This order will be completely removed from MongoDB database and cannot be recovered.
+            </div>
+
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px" }}>
+              <button
+                type="button"
+                onClick={() => setConfirmDeleteOrder(null)}
+                disabled={isDeleting}
+                className="admin-action-btn"
+                style={{ padding: "9px 18px", fontSize: "13px" }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handlePermanentDelete}
+                disabled={isDeleting}
+                className="admin-action-btn danger"
+                style={{
+                  padding: "9px 18px",
+                  fontSize: "13px",
+                  opacity: isDeleting ? 0.7 : 1,
+                  cursor: isDeleting ? "not-allowed" : "pointer",
+                }}
+              >
+                {isDeleting ? "Deleting..." : "Permanently Delete"}
               </button>
             </div>
           </div>
